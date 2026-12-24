@@ -20,6 +20,6 @@ jobs:
           gh release download "$BUILD" --repo orgos-labs/orbit-builds --pattern "orbit-server-$V-image.tar.gz" --dir "$RUNNER_TEMP"
           docker load -q < "$RUNNER_TEMP/orbit-server-$V-image.tar.gz" > /dev/null; [ "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.version" }}' "orbit-server:$V")" = "$V" ]
           echo "$PUSH" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null
-          # A version that is already out is never replaced.
-          if docker manifest inspect "$TO:$V" > /dev/null 2>&1; then echo "$V is already published"; exit 1; fi
+          # A version that is already there is never replaced, and asking for it again is not a mistake.
+          if docker manifest inspect "$TO:$V" > /dev/null 2>&1; then echo "$V is there already and stays as it is"; exit 0; fi
           for t in "$V" "${V%%.*}"; do docker tag "orbit-server:$V" "$TO:$t"; docker push -q "$TO:$t"; done

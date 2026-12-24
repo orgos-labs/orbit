@@ -62,6 +62,8 @@ h1 { font-size: clamp(2.2rem, 4.5vw, 3.5rem); line-height: 1.08; }
 dt { font-weight: 700; font-size: 1.2rem; margin-top: 24px; }
 dd { max-width: 46ch; }
 .soon { margin-top: 28px; font-weight: 600; }
+.cmd { margin: 10px 0 12px; padding: 14px 16px; background: var(--ink); color: var(--white); border-radius: 12px; white-space: pre-wrap; font-size: .95rem; }
+.terms { margin-top: 18px; } .terms a { display: inline-block; padding: 9px 18px; border: 2px solid var(--ink); border-radius: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; } .terms a:hover { background: var(--ink); color: var(--white); }
 .win { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 360px; background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 0 #d9a90f; }
 #side { background: var(--blue); color: var(--white); padding: 20px 14px; display: grid; gap: 14px; align-content: start; }
 #side li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1rem; }

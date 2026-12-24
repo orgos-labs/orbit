@@ -77,9 +77,11 @@ The company and the people in these pictures are made up.
 
 ## Get it
 
+<!-- get -->
 There is no download yet. The first version will be for a Linux server with [Docker](https://docs.docker.com/engine/install/), 2 GB of memory and a domain name. A program for Windows, macOS and Linux comes later.
 
 Every file will be on the [releases page](https://github.com/orgos-labs/orbit/releases) of this repository.
+<!-- /get -->
 
 ## Help
 
