@@ -78,9 +78,15 @@ The company and the people in these pictures are made up.
 ## Get it
 
 <!-- get -->
-There is no download yet. The first version will be for a Linux server with [Docker](https://docs.docker.com/engine/install/), 2 GB of memory and a domain name. A program for Windows, macOS and Linux comes later.
+You need a Linux server with [Docker](https://docs.docker.com/engine/install/), 2 GB of memory and a domain name. Then run:
 
-Every file will be on the [releases page](https://github.com/orgos-labs/orbit/releases) of this repository.
+```sh
+curl -fsSL https://orbit.mawin.dev/install.sh | sudo sh
+```
+
+At the end it shows a setup code. Open the server's address in a browser, enter the code and create the first account. A program for Windows, macOS and Linux comes later.
+
+Orbit downloads its apps from the [releases page](https://github.com/orgos-labs/orbit/releases) of this repository. The source code of the Debian packages in the server image is there too.
 <!-- /get -->
 
 ## Help

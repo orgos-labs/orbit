@@ -1,0 +1,40 @@
+# Everything an Orbit server needs. There is nothing to fill in: passwords are made on the first start and the rest is asked in the browser.
+name: orbit
+services:
+  secrets:
+    image: ${ORBIT_IMAGE:-ghcr.io/orgos-labs/orbit-server:1}
+    user: root
+    command: ["node", "/orbit-server/app/secrets.js", "/secrets/db"]
+    healthcheck: { disable: true }
+    network_mode: none
+    volumes: ["secrets:/secrets"]
+  db:
+    image: postgres:17-trixie
+    restart: unless-stopped
+    depends_on: { secrets: { condition: service_completed_successfully } }
+    environment: { POSTGRES_USER: orbit, POSTGRES_DB: orbit, POSTGRES_PASSWORD_FILE: /secrets/db }
+    volumes: ["db:/var/lib/postgresql/data", "secrets:/secrets:ro"]
+    networks: [inside]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "orbit", "-h", "127.0.0.1"], interval: 5s, timeout: 5s, retries: 30, start_period: 60s, start_interval: 1s }
+  orbit:
+    image: ${ORBIT_IMAGE:-ghcr.io/orgos-labs/orbit-server:1}
+    restart: unless-stopped
+    init: true
+    depends_on: { db: { condition: service_healthy } }
+    environment: { ORBIT_DB_PASSWORD_FILE: /secrets/db }
+    volumes: ["data:/data", "web:/web", "secrets:/secrets:ro"]
+    networks: [inside, outside]
+    stop_grace_period: 40s
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: { orbit: { condition: service_healthy } }
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile", "--watch"]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    # "nocopy" keeps Caddy's own example out of the folder. Without it the folder belongs to root and Orbit cannot write there.
+    volumes: [{ type: volume, source: web, target: /etc/caddy, read_only: true, volume: { nocopy: true } }, "certificates:/data"]
+    networks: [outside]
+networks:
+  inside: { internal: true }
+  outside: {}
+volumes: { secrets: {}, db: {}, data: {}, web: {}, certificates: {} }
