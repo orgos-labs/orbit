@@ -1,0 +1,61 @@
+# Builds Orbit for the web. The code comes from private repositories, and everything it makes goes to a private one.
+# This page and its logs are public: nothing here may print code. Every command writes to a file, and that file is kept privately too.
+name: build
+on: { workflow_dispatch: {} }
+permissions: {}
+concurrency: { group: build, cancel-in-progress: false }
+env:
+  OWNER: orgos-labs
+  STORE: orgos-labs/orbit-builds
+  APPS: invoiceOS workflowOS knowledgeOS documentOS procurementOS budgetOS contractOS employeeOS attendanceOS recruitmentOS inventoryOS assetOS maintenanceOS complianceOS analyticsOS
+jobs:
+  web:
+    # Only the owner, and only after an approval: the environment "build" holds the keys and asks first.
+    if: github.actor == 'orgos-admin' && github.ref == 'refs/heads/main'
+    environment: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24 }
+      - name: Get ready
+        run: |
+          mkdir -p "$RUNNER_TEMP/keep" "$RUNNER_TEMP/bin"
+          cat > "$RUNNER_TEMP/bin/quiet" <<'Q'
+          #!/usr/bin/env bash
+          # quiet <what> <command...> : says only whether it worked.
+          what=$1; shift; if "$@" >> "$RUNNER_TEMP/keep/log.txt" 2>&1; then echo "$what: done"; else echo "$what: failed. The log is in the private store."; exit 1; fi
+          Q
+          printf '#!/bin/sh\ncase "$1" in Username*) echo x-access-token ;; *) echo "$READ_KEY" ;; esac\n' > "$RUNNER_TEMP/bin/ask"
+          chmod 755 "$RUNNER_TEMP/bin/quiet" "$RUNNER_TEMP/bin/ask"; echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Get the code
+        env: { READ_KEY: "${{ secrets.READ_CODE }}", GIT_ASKPASS: "${{ runner.temp }}/bin/ask", GIT_TERMINAL_PROMPT: "0" }
+        run: |
+          mkdir code; cd code
+          for r in kit orbit-core orbit-server $APPS; do quiet "$r" git clone -q --depth 1 "https://github.com/$OWNER/$r"; echo "$r $(git -C "$r" rev-parse HEAD)" >> "$RUNNER_TEMP/keep/commits.txt"; done
+      - name: Get the libraries
+        run: |
+          quiet pnpm npm install -g pnpm@10.33.0
+          cd code; for r in kit orbit-core orbit-server $APPS; do (cd "$r" && quiet "$r" pnpm install --frozen-lockfile); done
+      - name: Try it like a customer, with a sample key
+        run: |
+          cd code; quiet "sample key" node kit/src/build.ts keys "$RUNNER_TEMP/sample"; export ORBIT_SIGNING_KEY_FILE="$RUNNER_TEMP/sample/orbit-private.pem"
+          for a in invoiceOS workflowOS; do (cd "$a" && quiet "$a" node ../kit/src/build.ts pack ../sample); done
+          cd orbit-server; quiet server node build.ts --key "$RUNNER_TEMP/sample/orbit-public.pem" --sign "$ORBIT_SIGNING_KEY_FILE" --apps ../sample
+          quiet image docker build -t orbit-server:sample --build-arg VERSION=1.0.0 dist/image; quiet "install, set up, copy, restore and restart" sudo bash test/docker.sh orbit-server:sample dist/download
+          rm -rf ../sample "$RUNNER_TEMP/sample"
+      - name: Build the release, without a signature
+        env: { PUBLIC_KEY: "${{ vars.ORBIT_PUBLIC_KEY }}" }
+        run: |
+          out="$RUNNER_TEMP/keep/release"; mkdir -p "$out"; printf '%s\n' "$PUBLIC_KEY" > "$RUNNER_TEMP/orbit-public.pem"; grep -q 'BEGIN PUBLIC KEY' "$RUNNER_TEMP/orbit-public.pem"
+          cd code; for a in $APPS; do (cd "$a" && quiet "$a" node ../kit/src/build.ts make "$out"); done
+          cd orbit-server; quiet server node build.ts --key "$RUNNER_TEMP/orbit-public.pem" --make "$out"; v=$(node -p 'require("./package.json").version')
+          quiet image docker build -t "orbit-server:$v" --build-arg "VERSION=$v" --label "org.opencontainers.image.source=https://github.com/$OWNER/orbit" --label "org.opencontainers.image.version=$v" dist/image
+          docker save "orbit-server:$v" | gzip -9 > "$out/orbit-server-$v-image.tar.gz"; echo "image kept"
+      - name: Put it in the private store
+        if: always()
+        env: { GH_TOKEN: "${{ secrets.WRITE_BUILDS }}" }
+        run: |
+          cd "$RUNNER_TEMP/keep"; touch log.txt commits.txt; [ -d release ] && files=(release/*) || files=(); gzip -9 -k log.txt
+          gh release create "build-$GITHUB_RUN_NUMBER" --repo "$STORE" --title "Build $GITHUB_RUN_NUMBER: ${{ job.status }}" --notes-file commits.txt log.txt.gz "${files[@]}" > /dev/null && echo "stored privately as build-$GITHUB_RUN_NUMBER"

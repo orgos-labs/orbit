@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Orbit: install one app, add the rest from inside" data-title-th="Orbit: ติดตั้งแอปเดียว แล้วเพิ่มแอปอื่นจากข้างใน">
+<head>
+<meta charset="utf-8">
+<title>Orbit: install one app, add the rest from inside</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Business apps for Thai organisations. Install any one of them, then add the others from inside it.">
+<meta name="theme-color" content="#2447D8">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://orbit.mawin.dev/">
+<meta property="og:title" content="Orbit: install one app, add the rest from inside"><meta property="og:description" content="Business apps for Thai organisations. Install any one of them, then add the others from inside it."><meta property="og:image" content="https://orbit.mawin.dev/og.png"><meta property="og:url" content="https://orbit.mawin.dev/">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปเนื้อหา</span></a>
+<div class="top">
+  <header>
+    <a class="brand" href="#main"><img src="icons/orbit.svg" alt="" width="44" height="44">Orbit</a>
+    <nav>
+      <a href="#add"><span lang="en">Adding apps</span><span lang="th">การเพิ่มแอป</span></a>
+      <a href="#together"><span lang="en">Together</span><span lang="th">ใช้ร่วมกัน</span></a>
+      <a href="#apps"><span lang="en">All apps</span><span lang="th">แอปทั้งหมด</span></a>
+    </nav>
+    <button id="lang" type="button"><span lang="en">ไทย</span><span lang="th">English</span></button>
+  </header>
+  <main id="main" class="hero">
+    <div class="say">
+      <h1><span lang="en">Install one app. Add the rest from inside it.</span><span lang="th">ติดตั้งแอปเดียว แล้วเพิ่มแอปอื่นจากข้างใน</span></h1>
+      <p><span lang="en">Start with the one your organisation needs, such as InvoiceOS. When you need another, it joins the same window. There is nothing to install twice.</span><span lang="th">เริ่มจากแอปที่องค์กรต้องใช้ เช่น InvoiceOS เมื่อต้องการแอปอื่น ก็เพิ่มเข้ามาในหน้าต่างเดิม ไม่ต้องติดตั้งซ้ำ</span></p>
+      <h2 id="pick-title"><span lang="en">Try it: add and remove apps</span><span lang="th">ลองเพิ่มหรือเอาแอปออก</span></h2>
+      <div id="pick" role="group" aria-labelledby="pick-title"></div>
+      <p id="result" aria-live="polite"></p>
+      <p class="now"><span lang="en">All fifteen apps work today. Public downloads are still to come.</span><span lang="th">แอปทั้งสิบห้าใช้งานได้แล้ว ส่วนการดาวน์โหลดทั่วไปจะตามมา</span></p>
+    </div>
+    <svg id="orbit" viewBox="-360 -360 720 720" role="img">
+      <circle r="1500" fill="#2447D8"/><circle r="560" fill="#2B50E0"/><circle r="425" fill="#355CE8"/><circle r="300" fill="#4A70F2"/><circle r="205" fill="#7F9DFA"/><circle r="112" fill="#C3D1FF"/>
+      <g id="sky"></g>
+    </svg>
+  </main>
+</div>
+
+<section id="add" class="band sun">
+  <div class="split">
+    <div>
+      <h2><span lang="en">Every app is a front door</span><span lang="th">เริ่มจากแอปไหนก็ได้</span></h2>
+      <dl>
+        <dt><span lang="en">Install any one</span><span lang="th">ติดตั้งแอปใดก็ได้หนึ่งแอป</span></dt>
+        <dd><span lang="en">Each app works fully without the others.</span><span lang="th">ทุกแอปใช้งานได้ครบโดยไม่ต้องมีแอปอื่น</span></dd>
+        <dt><span lang="en">Press Add for the next</span><span lang="th">กดเพิ่มสำหรับแอปต่อไป</span></dt>
+        <dd><span lang="en">It downloads and opens in the same window, with the same sign-in.</span><span lang="th">ระบบดาวน์โหลดแล้วเปิดในหน้าต่างเดิม ใช้บัญชีเดิมเข้าสู่ระบบ</span></dd>
+        <dt><span lang="en">Take any out</span><span lang="th">เอาแอปใดออกก็ได้</span></dt>
+        <dd><span lang="en">Even the first one. The rest keep working, and you choose whether to keep, export or delete its data.</span><span lang="th">แม้แต่แอปแรก แอปที่เหลือยังใช้ได้ และคุณเลือกได้ว่าจะเก็บ ส่งออก หรือลบข้อมูล</span></dd>
+      </dl>
+    </div>
+    <figure>
+      <div class="win"><ul id="side"></ul><div class="pane"><h3><span lang="en">Add apps</span><span lang="th">เพิ่มแอป</span></h3><ul id="shop"></ul></div></div>
+      <figcaption><span lang="en">An example with made-up data. Press Add to try it.</span><span lang="th">ตัวอย่างจากข้อมูลสมมติ ลองกดเพิ่มได้</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="together" class="band pale">
+  <h2><span lang="en">Each app does its own job. Together they do a little more.</span><span lang="th">แต่ละแอปทำงานของตัวเองได้ครบ อยู่ด้วยกันแล้วทำได้มากขึ้น</span></h2>
+  <ul class="pairs">
+    <li><div class="duo"><img src="icons/procurement.svg" alt="" width="72" height="72"><img src="icons/budget.svg" alt="" width="72" height="72"></div>
+      <h3>ProcurementOS + BudgetOS</h3>
+      <p><span lang="en">Alone, it handles purchase requests. With BudgetOS, it also checks each request against the budget.</span><span lang="th">ใช้เดี่ยวก็จัดการคำขอซื้อได้ เมื่อมี BudgetOS จะตรวจวงเงินงบประมาณของแต่ละคำขอให้ด้วย</span></p></li>
+    <li><div class="duo"><img src="icons/workflow.svg" alt="" width="72" height="72"><img src="icons/invoice.svg" alt="" width="72" height="72"></div>
+      <h3>WorkflowOS + InvoiceOS</h3>
+      <p><span lang="en">Alone, it runs your boards and sprints. With InvoiceOS, a late or paid invoice can open an issue by itself.</span><span lang="th">ใช้เดี่ยวก็มีบอร์ดและสปรินต์ เมื่อมี InvoiceOS ใบแจ้งหนี้ที่เกินกำหนดหรือชำระแล้วเปิดงานให้เองได้</span></p></li>
+    <li><div class="duo"><img src="icons/knowledge.svg" alt="" width="72" height="72"><img src="icons/employee.svg" alt="" width="72" height="72"></div>
+      <h3>KnowledgeOS + EmployeeOS</h3>
+      <p><span lang="en">Alone, it holds your guides and notes. With EmployeeOS, the staff handbook links to staff records.</span><span lang="th">ใช้เดี่ยวก็เก็บคู่มือและบันทึกได้ เมื่อมี EmployeeOS คู่มือพนักงานจะเชื่อมกับข้อมูลพนักงาน</span></p></li>
+  </ul>
+</section>
+
+<section id="apps" class="band">
+  <h2><span lang="en">Fifteen apps</span><span lang="th">สิบห้าแอป</span></h2>
+  <p class="lead"><span lang="en">Choose an app to see what it does.</span><span lang="th">เลือกแอปเพื่อดูความสามารถ</span></p>
+  <div id="families"></div>
+</section>
+
+<section id="included" class="band pale">
+  <h2><span lang="en">Built into Orbit</span><span lang="th">มีอยู่ใน Orbit แล้ว</span></h2>
+  <p class="lead"><span lang="en">Every app gets these without installing anything more.</span><span lang="th">ทุกแอปใช้ได้โดยไม่ต้องติดตั้งเพิ่ม</span></p>
+  <ul class="does">
+    <li><h3><span lang="en">One sign-in</span><span lang="th">เข้าสู่ระบบครั้งเดียว</span></h3><p><span lang="en">People, roles and a second step, for every app.</span><span lang="th">ผู้ใช้ บทบาท และการยืนยันสองขั้นตอน สำหรับทุกแอป</span></p></li>
+    <li><h3><span lang="en">Links between apps</span><span lang="th">เชื่อมข้อมูลข้ามแอป</span></h3><p><span lang="en">Apps tell each other what happened. If one is missing, the rest carry on.</span><span lang="th">แอปบอกกันว่าเกิดอะไรขึ้น หากขาดแอปใด ที่เหลือยังทำงานต่อ</span></p></li>
+    <li><h3><span lang="en">Daily copies</span><span lang="th">สำรองข้อมูลทุกวัน</span></h3><p><span lang="en">Every app's data is copied each day on your server.</span><span lang="th">คัดลอกข้อมูลของทุกแอปทุกวันบนเซิร์ฟเวอร์ของคุณ</span></p></li>
+    <li><h3><span lang="en">Approvals</span><span lang="th">การอนุมัติ</span></h3><p><span lang="en">One inbox for every decision, with stand-ins and reminders.</span><span lang="th">กล่องเดียวสำหรับทุกการตัดสินใจ มีผู้อนุมัติแทนและการเตือน</span></p></li>
+    <li><h3><span lang="en">Scheduled jobs</span><span lang="th">งานตามเวลา</span></h3><p><span lang="en">Run something every day or call a web address, and hear when it fails.</span><span lang="th">สั่งงานทุกวันหรือเรียกเว็บตามเวลา และรับแจ้งเมื่อล้มเหลว</span></p></li>
+    <li><h3><span lang="en">Notices</span><span lang="th">การแจ้งเตือน</span></h3><p><span lang="en">A bell in Orbit, browser notifications, and email through your own mail account.</span><span lang="th">กระดิ่งใน Orbit การแจ้งเตือนของเบราว์เซอร์ และอีเมลผ่านบัญชีขององค์กร</span></p></li>
+    <li><h3><span lang="en">On your own server</span><span lang="th">บนเซิร์ฟเวอร์ของคุณเอง</span></h3><p><span lang="en">The data stays on a machine of your own. People only need a browser.</span><span lang="th">ข้อมูลอยู่บนเครื่องของคุณเอง ผู้ใช้มีแค่เบราว์เซอร์ก็พอ</span></p></li>
+    <li><h3><span lang="en">Updates at night</span><span lang="th">อัปเดตตอนกลางคืน</span></h3><p><span lang="en">The server makes a copy first. If a new version does not start, the old one comes back.</span><span lang="th">เซิร์ฟเวอร์สำรองข้อมูลก่อน หากรุ่นใหม่เริ่มไม่ได้ รุ่นเดิมจะกลับมา</span></p></li>
+    <li><h3><span lang="en">Same data everywhere</span><span lang="th">ข้อมูลเดียวกันทุกที่</span></h3><p><span lang="en">Every browser shows the same work. Nothing to synchronise.</span><span lang="th">เบราว์เซอร์ใดก็เห็นงานเดียวกัน ไม่ต้องซิงค์</span></p></li>
+  </ul>
+</section>
+
+<section id="school" class="band school">
+  <img src="icons/school.svg" alt="" width="112" height="112">
+  <div>
+    <h2><span lang="en">SchoolOS, for schools</span><span lang="th">SchoolOS สำหรับโรงเรียน</span></h2>
+    <p><span lang="en">Our separate product: a school's own website and management system in one, on the school's own server.</span><span lang="th">ผลิตภัณฑ์แยกต่างหากของเรา รวมเว็บไซต์และระบบบริหารของโรงเรียนไว้ในที่เดียว บนเซิร์ฟเวอร์ของโรงเรียนเอง</span></p>
+  </div>
+  <a class="btn" href="school/"><span lang="en">See SchoolOS</span><span lang="th">ดู SchoolOS</span></a>
+</section>
+
+<footer class="band">
+  <img src="icons/orbit.svg" alt="" width="88" height="88">
+  <div><p><strong><span lang="en">The first app you install is the centre. The others go around it.</span><span lang="th">แอปแรกที่ติดตั้งอยู่ตรงกลาง แอปอื่นโคจรอยู่รอบ ๆ</span></strong></p>
+  <p><span lang="en">Made for the browser and your own server. Free to use, at home and at work.</span><span lang="th">ออกแบบสำหรับเบราว์เซอร์และเซิร์ฟเวอร์ของคุณเอง ใช้ได้ฟรีทั้งที่บ้านและที่ทำงาน</span></p></div>
+  <a class="btn" href="https://github.com/orgos-labs"><span lang="en">Follow on GitHub</span><span lang="th">ติดตามบน GitHub</span></a>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

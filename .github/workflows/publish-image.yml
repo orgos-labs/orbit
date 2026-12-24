@@ -1,0 +1,23 @@
+# Publishes the Docker image of a build that was checked and signed. Customers' servers get it from here.
+name: publish image
+on: { workflow_dispatch: { inputs: { build: { description: "Build to publish, such as build-12", required: true, type: string }, version: { description: "Version of the server, such as 1.0.0", required: true, type: string } } } }
+permissions: { packages: write }
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  image:
+    if: github.actor == 'orgos-admin' && github.ref == 'refs/heads/main'
+    environment: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check, load and push
+        env: { GH_TOKEN: "${{ secrets.READ_BUILDS }}", PUSH: "${{ github.token }}", BUILD: "${{ inputs.build }}", V: "${{ inputs.version }}", TO: ghcr.io/orgos-labs/orbit-server }
+        run: |
+          set -euo pipefail
+          [[ "$BUILD" =~ ^build-[0-9]+$ && "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "The build or the version is not written as expected"; exit 1; }
+          gh release download "$BUILD" --repo orgos-labs/orbit-builds --pattern "orbit-server-$V-image.tar.gz" --dir "$RUNNER_TEMP"
+          docker load -q < "$RUNNER_TEMP/orbit-server-$V-image.tar.gz" > /dev/null; [ "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.version" }}' "orbit-server:$V")" = "$V" ]
+          echo "$PUSH" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null
+          # A version that is already out is never replaced.
+          if docker manifest inspect "$TO:$V" > /dev/null 2>&1; then echo "$V is already published"; exit 1; fi
+          for t in "$V" "${V%%.*}"; do docker tag "orbit-server:$V" "$TO:$t"; docker push -q "$TO:$t"; done

@@ -1,0 +1,15 @@
+# This repository is public, and Orbit's code is not. So everything is left out unless it is named here.
+/*
+!/.github/
+!/.gitignore
+!/LICENSE
+!/README.md
+!/art/
+!/site/
+# Never, wherever it is.
+*.ts
+*.tsx
+*.pem
+*.log
+.env*
+.DS_Store

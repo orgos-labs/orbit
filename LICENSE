@@ -1,0 +1,94 @@
+Orbit
+Copyright (C) 2026 orgos-labs. All rights reserved.
+
+The finished programs are free to use under the agreement below.
+
+The source code is not part of that offer. Having a copy of it gives no permission to use, copy, change or share it. That needs a written permission from orgos-labs.
+
+Software and fonts from others keep their own licenses, which come with the programs.
+
+==============================================================================
+
+Orbit User Agreement
+Version 1.0, 25 December 2026. Between you and orgos-labs ("we").
+
+In short: Orbit is free. Use it at home and at work. You may be paid for services around it, but do not sell it, change it or publish it as your own. Your data is yours. The full text below is what counts.
+
+1. What this covers. "Orbit" means the Orbit program, the Orbit server and the apps we publish for them, with their updates. By installing or using Orbit you accept this agreement. If you accept it for an organisation, you confirm that you may do so.
+
+2. What you may do. You may, free of charge and without a limit on time or people:
+(a) install and use Orbit for yourself and inside your organisation, also in business;
+(b) run it on your own computers and servers, or on servers you rent;
+(c) make copies for backup and for moving to another machine;
+(d) pass on our original files, complete, unchanged and free of charge, together with this agreement.
+
+3. Services. You may charge for your own work and services around Orbit, such as installing, hosting, moving data, support, training and advice, and for software of your own that only connects to Orbit. Before you are paid, you must say that Orbit itself is free and where to get it. You must not make it look as if you made Orbit or act for us.
+
+4. What you must not do. You must not:
+(a) sell, rent out or license Orbit, or charge for a copy, a download, a key or permission to use it;
+(b) change Orbit, or publish or pass on a changed version;
+(c) publish Orbit under another name, or remove our name and notices;
+(d) use parts of Orbit in another product;
+(e) turn the program back into source code, except where the law or clause 7 allows it.
+Settings, templates, reports and data that you make with Orbit are not changes to Orbit. You may study and test how Orbit works.
+
+5. Your data. What you enter into Orbit belongs to you or your organisation. We receive no right to it. Orbit stores it on your computer or on the server you choose. To offer apps and updates, Orbit asks our website for its list and downloads files. A few things go to others only because you use them: a free certificate for your web address (Let's Encrypt), email through your own mail account, browser notifications through the service of each browser, with encrypted text, and connections that you set up yourself, such as GitHub, payments or AI. We do not receive any of this. You are responsible for your backups, for who has access, and for following privacy law.
+
+6. Updates and changes. We may publish new versions, or stop. We do not have to. A new version may come with new terms, which we show before you install it. A version you already have stays free under the terms it came with.
+
+7. Software from others. Orbit contains software and fonts from others. They keep their own licenses, which come with Orbit. Where such a license gives you more rights to that part, it applies. This includes replacing a library under the LGPL, and examining the program as far as that license allows.
+
+8. Ownership. Orbit is not sold to you. All rights that this agreement does not give stay with us. The names and logos are not part of the permission, except to say truthfully what you use.
+
+9. Donations. Donations are voluntary. They buy nothing, and Orbit works the same without them.
+
+10. No warranty. Orbit is free, so it comes as it is. We do not promise that it has no faults, is always available or fits a purpose. Check important results, such as taxes, payroll and invoices, before you rely on them.
+
+11. Liability. As far as the law allows, we are not liable for loss of data, profit or business from using Orbit. Nothing here limits liability that the law does not let us limit, such as for death, injury, intent or gross negligence.
+
+12. Ending. You may stop at any time by removing Orbit. If you break this agreement, we may write to you with the reason. If you do not correct it within 30 days, your permission ends. Your data stays yours, and you may export it.
+
+13. Law and language. Thai law applies. The courts of Thailand decide, unless consumer law where you live says otherwise. The Thai text decides if the two differ. If one clause is not valid, the others stay.
+
+==============================================================================
+
+ข้อตกลงการใช้งาน Orbit
+รุ่น 1.0 วันที่ 25 ธันวาคม 2569 ระหว่างคุณกับ orgos-labs ("เรา")
+
+สรุปสั้น ๆ: Orbit ใช้งานได้ฟรี ทั้งส่วนตัวและในที่ทำงาน คุณรับค่าบริการที่เกี่ยวข้องได้ แต่ห้ามขาย แก้ไข หรือเผยแพร่เป็นผลงานของตนเอง ข้อมูลเป็นของคุณ ทั้งนี้ให้ถือข้อความฉบับเต็มด้านล่างเป็นหลัก
+
+1. ขอบเขต "Orbit" หมายถึงโปรแกรม Orbit เซิร์ฟเวอร์ Orbit และแอปที่เราเผยแพร่สำหรับใช้ร่วมกัน รวมถึงรุ่นปรับปรุง เมื่อคุณติดตั้งหรือใช้งาน Orbit ถือว่าคุณยอมรับข้อตกลงนี้ หากยอมรับแทนองค์กร คุณยืนยันว่ามีอำนาจทำเช่นนั้น
+
+2. สิ่งที่ทำได้ คุณทำสิ่งต่อไปนี้ได้โดยไม่เสียค่าใช้จ่าย ไม่จำกัดเวลาและจำนวนผู้ใช้
+(ก) ติดตั้งและใช้ Orbit เพื่อตนเองและภายในองค์กร รวมถึงเพื่อธุรกิจ
+(ข) ใช้งานบนคอมพิวเตอร์และเซิร์ฟเวอร์ของคุณเอง หรือเซิร์ฟเวอร์ที่คุณเช่า
+(ค) ทำสำเนาเพื่อสำรองและเพื่อย้ายไปเครื่องอื่น
+(ง) ส่งต่อไฟล์ต้นฉบับของเราแบบครบถ้วน ไม่แก้ไข และไม่คิดเงิน พร้อมข้อตกลงนี้
+
+3. งานบริการ คุณคิดค่าแรงและค่าบริการของคุณเองที่เกี่ยวข้องกับ Orbit ได้ เช่น การติดตั้ง ดูแลเซิร์ฟเวอร์ ย้ายข้อมูล ช่วยเหลือผู้ใช้ อบรม และให้คำปรึกษา รวมถึงคิดเงินสำหรับซอฟต์แวร์ของคุณเองที่เพียงเชื่อมต่อกับ Orbit ก่อนรับเงิน คุณต้องแจ้งว่าตัว Orbit ใช้งานได้ฟรีและดาวน์โหลดได้จากที่ใด และต้องไม่ทำให้เข้าใจว่าคุณเป็นผู้สร้าง Orbit หรือเป็นตัวแทนของเรา
+
+4. สิ่งที่ห้ามทำ ห้าม
+(ก) ขาย ให้เช่า หรือให้สิทธิใช้ Orbit โดยคิดเงิน รวมถึงคิดเงินค่าสำเนา การดาวน์โหลด รหัสใช้งาน หรือสิทธิในการใช้
+(ข) แก้ไข Orbit หรือเผยแพร่หรือส่งต่อรุ่นที่แก้ไขแล้ว
+(ค) เผยแพร่ Orbit ในชื่ออื่น หรือลบชื่อและประกาศของเรา
+(ง) นำส่วนหนึ่งส่วนใดของ Orbit ไปใช้ในผลิตภัณฑ์อื่น
+(จ) แปลงโปรแกรมกลับเป็นซอร์สโค้ด เว้นแต่กฎหมายหรือข้อ 7 อนุญาต
+การตั้งค่า แม่แบบ รายงาน และข้อมูลที่คุณสร้างด้วย Orbit ไม่ถือเป็นการแก้ไข Orbit คุณศึกษาและทดสอบการทำงานของ Orbit ได้
+
+5. ข้อมูลของคุณ ข้อมูลที่คุณกรอกใน Orbit เป็นของคุณหรือองค์กรของคุณ เราไม่ได้รับสิทธิใด ๆ ในข้อมูลนั้น Orbit เก็บข้อมูลไว้ในคอมพิวเตอร์ของคุณหรือเซิร์ฟเวอร์ที่คุณเลือก เพื่อเสนอแอปและรุ่นปรับปรุง Orbit จะขอรายการจากเว็บไซต์ของเราและดาวน์โหลดไฟล์ มีบางอย่างที่ส่งไปยังผู้ให้บริการอื่นเมื่อคุณเปิดใช้เท่านั้น ได้แก่ ใบรับรองฟรีสำหรับที่อยู่เว็บของคุณ (Let's Encrypt) อีเมลผ่านบัญชีอีเมลของคุณเอง การแจ้งเตือนผ่านบริการของเบราว์เซอร์แต่ละตัวซึ่งข้อความถูกเข้ารหัสไว้ และการเชื่อมต่อที่คุณตั้งค่าเอง เช่น GitHub การชำระเงิน หรือ AI เราไม่ได้รับข้อมูลเหล่านี้ คุณรับผิดชอบการสำรองข้อมูล การกำหนดผู้มีสิทธิเข้าถึง และการปฏิบัติตามกฎหมายคุ้มครองข้อมูลส่วนบุคคล
+
+6. รุ่นปรับปรุงและการเปลี่ยนแปลง เราอาจออกรุ่นใหม่หรือหยุดพัฒนา โดยไม่มีหน้าที่ต้องทำ รุ่นใหม่อาจมีเงื่อนไขใหม่ ซึ่งเราจะแสดงก่อนที่คุณติดตั้ง รุ่นที่คุณมีอยู่แล้วยังใช้ได้ฟรีตามเงื่อนไขที่มาพร้อมกับรุ่นนั้น
+
+7. ซอฟต์แวร์ของผู้อื่น Orbit มีซอฟต์แวร์และแบบอักษรของผู้อื่นรวมอยู่ ส่วนเหล่านั้นยังอยู่ภายใต้สัญญาอนุญาตของตนเอง ซึ่งแนบมากับ Orbit หากสัญญานั้นให้สิทธิในส่วนดังกล่าวมากกว่า ให้ใช้ตามสัญญานั้น รวมถึงการเปลี่ยนไลบรารีที่อยู่ภายใต้ LGPL และการตรวจสอบโปรแกรมเท่าที่สัญญานั้นอนุญาต
+
+8. ความเป็นเจ้าของ เราไม่ได้ขาย Orbit ให้คุณ สิทธิทั้งหมดที่ข้อตกลงนี้ไม่ได้ให้ไว้ยังเป็นของเรา ชื่อและโลโก้ไม่รวมอยู่ในการอนุญาต ยกเว้นการกล่าวถึงตามจริงว่าคุณใช้อะไร
+
+9. เงินสนับสนุน การสนับสนุนเป็นไปโดยสมัครใจ ไม่ใช่การซื้อสิ่งใด และ Orbit ทำงานเหมือนเดิมแม้ไม่มีการสนับสนุน
+
+10. ไม่มีการรับประกัน Orbit ใช้งานได้ฟรีและให้ใช้ตามสภาพที่เป็นอยู่ เราไม่รับรองว่าจะไม่มีข้อผิดพลาด พร้อมใช้งานเสมอ หรือเหมาะกับวัตถุประสงค์ใด โปรดตรวจผลลัพธ์ที่สำคัญ เช่น ภาษี เงินเดือน และใบแจ้งหนี้ ก่อนนำไปใช้
+
+11. ความรับผิด เท่าที่กฎหมายอนุญาต เราไม่รับผิดต่อการสูญหายของข้อมูล กำไร หรือธุรกิจที่เกิดจากการใช้ Orbit ข้อตกลงนี้ไม่จำกัดความรับผิดที่กฎหมายไม่ให้จำกัด เช่น กรณีเสียชีวิต บาดเจ็บ จงใจ หรือประมาทเลินเล่ออย่างร้ายแรง
+
+12. การสิ้นสุด คุณเลิกใช้ได้ทุกเมื่อโดยถอนการติดตั้ง Orbit หากคุณทำผิดข้อตกลง เราอาจแจ้งเป็นหนังสือพร้อมเหตุผล หากไม่แก้ไขภายใน 30 วัน สิทธิการใช้งานจะสิ้นสุด ข้อมูลยังเป็นของคุณและคุณส่งออกได้
+
+13. กฎหมายและภาษา ใช้กฎหมายไทย ศาลไทยเป็นผู้พิจารณา เว้นแต่กฎหมายคุ้มครองผู้บริโภคในที่ที่คุณอยู่กำหนดเป็นอย่างอื่น หากสองภาษาไม่ตรงกัน ให้ถือฉบับภาษาไทยเป็นหลัก หากข้อใดใช้ไม่ได้ ข้ออื่นยังมีผล

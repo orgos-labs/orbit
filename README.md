@@ -1,0 +1,106 @@
+<h1 align="center">
+  <img src="art/orbit.png" alt="Orbit: install one app, add the rest from inside it" width="100%">
+</h1>
+
+<p align="center">
+  <a href="https://orbit.mawin.dev"><b>Website</b></a>
+  &nbsp;·&nbsp;
+  <a href="#the-apps">The apps</a>
+  &nbsp;·&nbsp;
+  <a href="#get-it">Get it</a>
+  &nbsp;·&nbsp;
+  <a href="#help">Help</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/apps-15%20working-2447D8?style=flat-square&labelColor=14172B" alt="apps: 15 working">
+  <img src="https://img.shields.io/badge/runs%20on-your%20own%20server-2447D8?style=flat-square&labelColor=14172B" alt="runs on: your own server">
+  <img src="https://img.shields.io/badge/in-English%20and%20Thai-2447D8?style=flat-square&labelColor=14172B" alt="in: English and Thai">
+  <img src="https://img.shields.io/badge/price-free-2447D8?style=flat-square&labelColor=14172B" alt="price: free">
+</p>
+
+<p align="center">
+  One window and one sign-in for the business apps your organisation needs.<br>
+  หน้าต่างเดียวและเข้าสู่ระบบครั้งเดียว สำหรับแอปธุรกิจที่องค์กรของคุณต้องใช้
+</p>
+
+![The approvals inbox: requests from InvoiceOS and WorkflowOS wait in one place](art/approvals.png)
+
+Orbit runs on a server of your own, and people open it in a browser. Start with the app you need. It works fully by itself. When you need another, add it from inside Orbit.
+
+## The apps
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://orbit.mawin.dev/invoice/"><img src="art/invoice.png" alt="InvoiceOS"></a><br><b>InvoiceOS</b><br>Quotations, invoices, payments, tax and books</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/budget/"><img src="art/budget.png" alt="BudgetOS"></a><br><b>BudgetOS</b><br>Budgets and spending checks</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/procurement/"><img src="art/procurement.png" alt="ProcurementOS"></a><br><b>ProcurementOS</b><br>Purchase requests, orders and suppliers</td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://orbit.mawin.dev/contract/"><img src="art/contract.png" alt="ContractOS"></a><br><b>ContractOS</b><br>Contracts, promises and renewal dates</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/workflow/"><img src="art/workflow.png" alt="WorkflowOS"></a><br><b>WorkflowOS</b><br>Issues, boards, sprints and your own workflows</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/knowledge/"><img src="art/knowledge.png" alt="KnowledgeOS"></a><br><b>KnowledgeOS</b><br>Shared pages, guides and meeting notes</td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://orbit.mawin.dev/document/"><img src="art/document.png" alt="DocumentOS"></a><br><b>DocumentOS</b><br>Official documents and policies</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/employee/"><img src="art/employee.png" alt="EmployeeOS"></a><br><b>EmployeeOS</b><br>Staff records, joining and training</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/attendance/"><img src="art/attendance.png" alt="AttendanceOS"></a><br><b>AttendanceOS</b><br>Attendance, leave and shifts</td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://orbit.mawin.dev/recruitment/"><img src="art/recruitment.png" alt="RecruitmentOS"></a><br><b>RecruitmentOS</b><br>Open jobs, candidates and offers</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/inventory/"><img src="art/inventory.png" alt="InventoryOS"></a><br><b>InventoryOS</b><br>Stock, warehouses and counting</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/asset/"><img src="art/asset.png" alt="AssetOS"></a><br><b>AssetOS</b><br>Equipment, vehicles and places</td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://orbit.mawin.dev/maintenance/"><img src="art/maintenance.png" alt="MaintenanceOS"></a><br><b>MaintenanceOS</b><br>Repairs, regular checks and work orders</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/compliance/"><img src="art/compliance.png" alt="ComplianceOS"></a><br><b>ComplianceOS</b><br>Incidents, audits, risks and fixes</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/analytics/"><img src="art/analytics.png" alt="AnalyticsOS"></a><br><b>AnalyticsOS</b><br>Reports, dashboards and KPIs</td>
+  </tr>
+</table>
+
+Every app works today, but there is no public download yet. Each has a page on [the website](https://orbit.mawin.dev).
+
+## What comes with it
+
+| | |
+|---|---|
+| **One sign-in** | People, roles and a second step, for every app |
+| **Approvals** | One inbox for every decision, with steps, stand-ins and reminders |
+| **Scheduled jobs** | Call a web address or start a task in an app, with retries, history and alerts |
+| **Notices** | A bell in Orbit, browser notifications, and email from your own mail account |
+| **Links between apps** | Apps tell each other what happened. If one is missing, the rest carry on |
+| **Daily copies** | Every app's data, on your own server |
+
+![Scheduled jobs with the last result and the next time of each](art/jobs.png)
+
+The company and the people in these pictures are made up.
+
+## Get it
+
+There is no download yet. The first version will be for a Linux server with [Docker](https://docs.docker.com/engine/install/), 2 GB of memory and a domain name. A program for Windows, macOS and Linux comes later.
+
+Every file will be on the [releases page](https://github.com/orgos-labs/orbit/releases) of this repository.
+
+## Help
+
+[Open an issue](https://github.com/orgos-labs/orbit/issues) to report a problem or suggest an idea. Describe it in words, and leave out names, numbers and pictures from your real data: everyone can read issues.
+
+Found a security problem? Please do not write about it in an issue. Open one that only asks for a private contact.
+
+## What is here
+
+This repository holds the website, the downloads and the steps that build them. Orbit's code is private.
+
+| Folder | What it holds |
+|---|---|
+| `site` | The website, in English and Thai |
+| `art` | The pictures on this page |
+| `.github/workflows` | Builds a release from the private code, and publishes the server image |
+
+## Licence
+
+Free to use, at home and at work. Not open source. The [user agreement](LICENSE) says what is allowed.
+
+© 2026 orgos-labs
+
+The font, IBM Plex Sans Thai, is under the [SIL Open Font License](site/fonts/LICENSE).
