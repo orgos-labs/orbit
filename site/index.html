@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-title-en="Orbit: install one app, add the rest from inside" data-title-th="Orbit: ติดตั้งแอปเดียว แล้วเพิ่มแอปอื่นจากข้างใน">
+<html lang="en" data-lang="en" data-title-en="Orbit: all your business apps, on your own server" data-title-th="Orbit: ทุกแอปที่องค์กรต้องใช้ บนเซิร์ฟเวอร์ของคุณเอง">
 <head>
 <meta charset="utf-8">
-<title>Orbit: install one app, add the rest from inside</title>
+<title>Orbit: all your business apps, on your own server</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Business apps for Thai organisations. Install any one of them, then add the others from inside it.">
+<meta name="description" content="Fifteen business apps for organisations in Thailand. They run on your own server, and people open them in a browser with one sign-in. Free to use.">
 <meta name="theme-color" content="#2447D8">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://orbit.mawin.dev/">
-<meta property="og:title" content="Orbit: install one app, add the rest from inside"><meta property="og:description" content="Business apps for Thai organisations. Install any one of them, then add the others from inside it."><meta property="og:image" content="https://orbit.mawin.dev/og.png"><meta property="og:url" content="https://orbit.mawin.dev/">
+<meta property="og:title" content="Orbit: all your business apps, on your own server"><meta property="og:description" content="Fifteen business apps for organisations in Thailand. They run on your own server, and people open them in a browser with one sign-in. Free to use."><meta property="og:image" content="https://orbit.mawin.dev/og.png"><meta property="og:url" content="https://orbit.mawin.dev/">
 <link rel="stylesheet" href="style.css">
 <script src="lang.js"></script>
 </head>
@@ -18,7 +18,7 @@
   <header>
     <a class="brand" href="#main"><img src="icons/orbit.svg" alt="" width="44" height="44">Orbit</a>
     <nav>
-      <a href="#add"><span lang="en">Adding apps</span><span lang="th">การเพิ่มแอป</span></a>
+      <a href="#start"><span lang="en">How to start</span><span lang="th">เริ่มต้นใช้งาน</span></a>
       <a href="#together"><span lang="en">Together</span><span lang="th">ใช้ร่วมกัน</span></a>
       <a href="#apps"><span lang="en">All apps</span><span lang="th">แอปทั้งหมด</span></a>
     </nav>
@@ -26,12 +26,11 @@
   </header>
   <main id="main" class="hero">
     <div class="say">
-      <h1><span lang="en">Install one app. Add the rest from inside it.</span><span lang="th">ติดตั้งแอปเดียว แล้วเพิ่มแอปอื่นจากข้างใน</span></h1>
-      <p><span lang="en">Start with the one your organisation needs, such as InvoiceOS. When you need another, it joins the same window. There is nothing to install twice.</span><span lang="th">เริ่มจากแอปที่องค์กรต้องใช้ เช่น InvoiceOS เมื่อต้องการแอปอื่น ก็เพิ่มเข้ามาในหน้าต่างเดิม ไม่ต้องติดตั้งซ้ำ</span></p>
-      <h2 id="pick-title"><span lang="en">Try it: add and remove apps</span><span lang="th">ลองเพิ่มหรือเอาแอปออก</span></h2>
+      <h1><span lang="en">All your business apps, on your own server.</span><span lang="th">ทุกแอปที่องค์กรต้องใช้ บนเซิร์ฟเวอร์ของคุณเอง</span></h1>
+      <p><span lang="en">Turn on the apps you need. Everyone opens them in a browser, in one place and with one sign-in. Free to use, at home and at work.</span><span lang="th">เปิดเฉพาะแอปที่ต้องใช้ ทุกคนเข้าใช้ผ่านเบราว์เซอร์ในที่เดียว ด้วยบัญชีเดียว ใช้ฟรีทั้งที่บ้านและที่ทำงาน</span></p>
+      <h2 id="pick-title"><span lang="en">Try it: choose your apps</span><span lang="th">ลองเลือกแอปขององค์กรคุณ</span></h2>
       <div id="pick" role="group" aria-labelledby="pick-title"></div>
       <p id="result" aria-live="polite"></p>
-      <p class="now"><span lang="en">All fifteen apps work today. Public downloads are still to come.</span><span lang="th">แอปทั้งสิบห้าใช้งานได้แล้ว ส่วนการดาวน์โหลดทั่วไปจะตามมา</span></p>
     </div>
     <svg id="orbit" viewBox="-360 -360 720 720" role="img">
       <circle r="1500" fill="#2447D8"/><circle r="560" fill="#2B50E0"/><circle r="425" fill="#355CE8"/><circle r="300" fill="#4A70F2"/><circle r="205" fill="#7F9DFA"/><circle r="112" fill="#C3D1FF"/>
@@ -40,18 +39,19 @@
   </main>
 </div>
 
-<section id="add" class="band sun">
+<section id="start" class="band sun">
   <div class="split">
     <div>
-      <h2><span lang="en">Every app is a front door</span><span lang="th">เริ่มจากแอปไหนก็ได้</span></h2>
+      <h2><span lang="en">Set up once. Open anywhere.</span><span lang="th">ตั้งค่าครั้งเดียว เปิดใช้ได้ทุกที่</span></h2>
       <dl>
-        <dt><span lang="en">Install any one</span><span lang="th">ติดตั้งแอปใดก็ได้หนึ่งแอป</span></dt>
-        <dd><span lang="en">Each app works fully without the others.</span><span lang="th">ทุกแอปใช้งานได้ครบโดยไม่ต้องมีแอปอื่น</span></dd>
-        <dt><span lang="en">Press Add for the next</span><span lang="th">กดเพิ่มสำหรับแอปต่อไป</span></dt>
-        <dd><span lang="en">It downloads and opens in the same window, with the same sign-in.</span><span lang="th">ระบบดาวน์โหลดแล้วเปิดในหน้าต่างเดิม ใช้บัญชีเดิมเข้าสู่ระบบ</span></dd>
-        <dt><span lang="en">Take any out</span><span lang="th">เอาแอปใดออกก็ได้</span></dt>
-        <dd><span lang="en">Even the first one. The rest keep working, and you choose whether to keep, export or delete its data.</span><span lang="th">แม้แต่แอปแรก แอปที่เหลือยังใช้ได้ และคุณเลือกได้ว่าจะเก็บ ส่งออก หรือลบข้อมูล</span></dd>
+        <dt><span lang="en">1. Put Orbit on your server</span><span lang="th">1. ติดตั้ง Orbit บนเซิร์ฟเวอร์</span></dt>
+        <dd><span lang="en">One command on a Linux server with Docker. The rest is set up in a browser.</span><span lang="th">ใช้คำสั่งเดียวบนเซิร์ฟเวอร์ Linux ที่มี Docker ที่เหลือตั้งค่าผ่านเบราว์เซอร์</span></dd>
+        <dt><span lang="en">2. Choose your apps</span><span lang="th">2. เลือกแอปที่ต้องใช้</span></dt>
+        <dd><span lang="en">One app or all fifteen. You can add or remove them later, and you decide what happens to the data.</span><span lang="th">จะใช้แอปเดียวหรือครบสิบห้าแอปก็ได้ เพิ่มหรือเอาออกภายหลังได้ และคุณเป็นคนตัดสินใจว่าจะทำอย่างไรกับข้อมูล</span></dd>
+        <dt><span lang="en">3. Invite your people</span><span lang="th">3. เชิญคนในองค์กร</span></dt>
+        <dd><span lang="en">They open a link in their browser. There is nothing to install on their computers.</span><span lang="th">แค่เปิดลิงก์ในเบราว์เซอร์ ไม่ต้องติดตั้งอะไรบนเครื่อง</span></dd>
       </dl>
+      <p class="soon"><span lang="en">The first version is not out yet. <a href="https://github.com/orgos-labs/orbit">Follow it on GitHub</a>.</span><span lang="th">รุ่นแรกยังไม่เปิดให้ดาวน์โหลด <a href="https://github.com/orgos-labs/orbit">ติดตามได้ที่ GitHub</a></span></p>
     </div>
     <figure>
       <div class="win"><ul id="side"></ul><div class="pane"><h3><span lang="en">Add apps</span><span lang="th">เพิ่มแอป</span></h3><ul id="shop"></ul></div></div>
@@ -108,7 +108,7 @@
 
 <footer class="band">
   <img src="icons/orbit.svg" alt="" width="88" height="88">
-  <div><p><strong><span lang="en">The first app you install is the centre. The others go around it.</span><span lang="th">แอปแรกที่ติดตั้งอยู่ตรงกลาง แอปอื่นโคจรอยู่รอบ ๆ</span></strong></p>
+  <div><p><strong><span lang="en">One Orbit in the middle. Your apps around it.</span><span lang="th">Orbit อยู่ตรงกลาง แอปขององค์กรอยู่รอบ ๆ</span></strong></p>
   <p><span lang="en">Made for the browser and your own server. Free to use, at home and at work.</span><span lang="th">ออกแบบสำหรับเบราว์เซอร์และเซิร์ฟเวอร์ของคุณเอง ใช้ได้ฟรีทั้งที่บ้านและที่ทำงาน</span></p></div>
   <a class="btn" href="https://github.com/orgos-labs"><span lang="en">Follow on GitHub</span><span lang="th">ติดตามบน GitHub</span></a>
 </footer>

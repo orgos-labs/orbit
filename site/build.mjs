@@ -12,11 +12,6 @@ const app = (id) => APPS.find((a) => a.id === id);
 // What can be downloaded. Made with every release; a button appears only for what is in it.
 const list = join(here, "downloads.json"), DOWNLOADS = existsSync(list) ? JSON.parse(readFileSync(list, "utf8")) : {};
 const get = (d) => `<p class="get"><a class="btn" href="${esc(d.url)}">${two(["Download for Windows", "ดาวน์โหลดสำหรับ Windows"])}</a><small>${two([`Version ${d.version}, ${Math.round(d.size / 1e6)} MB. Windows 10 or newer.`, `รุ่น ${d.version} ขนาด ${Math.round(d.size / 1e6)} MB สำหรับ Windows 10 ขึ้นไป`])}</small></p><p class="now">${two(["Windows shows a warning first, because the installer has no code-signing certificate yet. Choose More info, then Run anyway.", "Windows จะแสดงคำเตือนก่อน เพราะตัวติดตั้งยังไม่มีใบรับรองผู้พัฒนา ให้เลือก More info แล้วเลือก Run anyway"])}</p>`;
-const STATUS = {
-  ready: ["Working today. There is no public download yet.", "ใช้งานได้แล้ว แต่ยังไม่มีให้ดาวน์โหลดทั่วไป"],
-  next: ["Being built next. This page shows what it will do.", "กำลังจะสร้างเป็นลำดับถัดไป หน้านี้บอกสิ่งที่แอปจะทำได้"],
-  plan: ["Planned. This page shows what it will do.", "อยู่ในแผนพัฒนา หน้านี้บอกสิ่งที่แอปจะทำได้"],
-};
 const screen = (s) => {
   const card = (x) => `<li>${two(x)}</li>`;
   if (s.kind === "rows") return `<ul class="rows">${s.rows.map(([t, d, l, tone]) => `<li><span><b>${two(t)}</b><small>${two(d)}</small></span><i class="${tone}">${two(l)}</i></li>`).join("")}</ul>`;
@@ -25,7 +20,7 @@ const screen = (s) => {
   return `<div class="doc">${s.lines.map(([k, t]) => (k === "h" ? `<h3>${two(t)}</h3>` : k === "check" ? `<p class="check">${two(t)}</p>` : `<p>${two(t)}</p>`)).join("")}</div>`;
 };
 const html = (a) => {
-  const p = PRODUCTS[a.id], title = `${a.name}: ${p.head[0].toLowerCase()}`, status = STATUS[a.status ?? "plan"], more = FAMILIES.find((f) => f.apps.includes(a)).apps.filter((x) => x !== a);
+  const p = PRODUCTS[a.id], title = `${a.name}: ${p.head[0].toLowerCase()}`, more = FAMILIES.find((f) => f.apps.includes(a)).apps.filter((x) => x !== a);
   return `<!doctype html>
 <!-- Written by site/build.mjs. Change products.js instead. -->
 <html lang="en" data-lang="en" data-title-en="${esc(a.name)}: ${esc(p.head[0])}" data-title-th="${esc(a.name)}: ${esc(p.head[1])}">
@@ -54,15 +49,15 @@ const html = (a) => {
       <p class="name"><img src="../icons/${a.id}.svg" alt="" width="64" height="64">${esc(a.name)}</p>
       <h1>${two(p.head)}</h1>
       <p>${two(p.intro)}</p>
-      ${DOWNLOADS[a.id] ? get(DOWNLOADS[a.id]) : `<p class="now">${two(status)}</p>`}
+      ${DOWNLOADS[a.id] ? get(DOWNLOADS[a.id]) : ""}
     </div>
     <figure><div class="shot"><h2>${two(p.screen.title)}</h2>${screen(p.screen)}</div><figcaption>${two(["An example with made-up data.", "ตัวอย่างจากข้อมูลสมมติ"])}</figcaption></figure>
   </main>
 </div>
 <section id="features" class="band"><h2>${two(["What it does", "ทำอะไรได้บ้าง"])}</h2><ul class="does">${p.features.map(([t, x, soon]) => `<li><h3>${two(t)}${soon ? ` <em>${two(["Planned", "อยู่ในแผน"])}</em>` : ""}</h3><p>${two(x)}</p></li>`).join("")}</ul></section>
 <section id="with" class="band pale"><div class="split"><div><h2>${two(["Better with company", "ใช้ร่วมกันแล้วดียิ่งขึ้น"])}</h2><p class="lead">${two([`${a.name} works fully on its own. Add another app and it can do a little more.`, `${a.name} ใช้งานได้ครบในตัวเอง เมื่อเพิ่มแอปอื่นจะทำได้มากขึ้น`])}</p></div><ul class="mates">${p.with.map(([o, t]) => `<li><a href="../${o}/"><img src="../icons/${o}.svg" alt="" width="60" height="60"><span><b>${esc(app(o).name)}</b>${two(t)}</span></a></li>`).join("")}</ul></div></section>
-<section class="band sun"><div class="split"><div><h2>${two(["Install it first, or add it later", "ติดตั้งเป็นแอปแรก หรือเพิ่มภายหลังก็ได้"])}</h2><p class="lead">${two(["Every app works by itself. If you already have Orbit, add this from inside it.", "ทุกแอปใช้งานได้ด้วยตัวเอง ถ้ามี Orbit อยู่แล้ว ก็เพิ่มแอปนี้จากข้างในได้เลย"])}</p></div><ul class="more">${(more.length ? more : APPS.filter((x) => ["invoice", "workflow", "knowledge"].includes(x.id))).map((x) => `<li><a href="../${x.id}/"><img src="../icons/${x.id}.svg" alt="" width="44" height="44">${esc(x.name)}</a></li>`).join("")}<li><a class="all" href="../#apps">${two(["See all apps", "ดูแอปทั้งหมด"])}</a></li></ul></div></section>
-<footer class="band"><img src="../icons/orbit.svg" alt="" width="64" height="64"><div><p>${two(["Orbit is a family of business apps for organisations in Thailand.", "Orbit คือชุดแอปธุรกิจสำหรับองค์กรในประเทศไทย"])}</p></div><a class="btn" href="https://github.com/orgos-labs">${two(["Follow on GitHub", "ติดตามบน GitHub"])}</a></footer>
+<section class="band sun"><div class="split"><div><h2>${two([`Turn on ${a.name} in Orbit`, `เปิดใช้ ${a.name} ใน Orbit`])}</h2><p class="lead">${two(["Your organisation runs one Orbit on its own server. Add the app there, choose who may use it, and they open it in a browser.", "องค์กรมี Orbit เดียวบนเซิร์ฟเวอร์ของตัวเอง เพิ่มแอปนี้ แล้วเลือกว่าใครใช้ได้ ทุกคนเปิดผ่านเบราว์เซอร์"])}</p></div><ul class="more">${(more.length ? more : APPS.filter((x) => ["invoice", "workflow", "knowledge"].includes(x.id))).map((x) => `<li><a href="../${x.id}/"><img src="../icons/${x.id}.svg" alt="" width="44" height="44">${esc(x.name)}</a></li>`).join("")}<li><a class="all" href="../#apps">${two(["See all apps", "ดูแอปทั้งหมด"])}</a></li></ul></div></section>
+<footer class="band"><img src="../icons/orbit.svg" alt="" width="64" height="64"><div><p>${two(["Orbit is a family of business apps for organisations in Thailand. Free to use, at home and at work.", "Orbit คือชุดแอปธุรกิจสำหรับองค์กรในประเทศไทย ใช้ฟรีทั้งที่บ้านและที่ทำงาน"])}</p></div><a class="btn" href="https://github.com/orgos-labs">${two(["Follow on GitHub", "ติดตามบน GitHub"])}</a></footer>
 </body>
 </html>
 `;

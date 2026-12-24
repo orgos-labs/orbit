@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="art/orbit.png" alt="Orbit: install one app, add the rest from inside it" width="100%">
+  <img src="art/orbit.png" alt="Orbit: all your business apps, on your own server" width="100%">
 </h1>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/apps-15%20working-2447D8?style=flat-square&labelColor=14172B" alt="apps: 15 working">
+  <img src="https://img.shields.io/badge/apps-15-2447D8?style=flat-square&labelColor=14172B" alt="apps: 15">
   <img src="https://img.shields.io/badge/runs%20on-your%20own%20server-2447D8?style=flat-square&labelColor=14172B" alt="runs on: your own server">
   <img src="https://img.shields.io/badge/in-English%20and%20Thai-2447D8?style=flat-square&labelColor=14172B" alt="in: English and Thai">
   <img src="https://img.shields.io/badge/price-free-2447D8?style=flat-square&labelColor=14172B" alt="price: free">
@@ -26,7 +26,7 @@
 
 ![The approvals inbox: requests from InvoiceOS and WorkflowOS wait in one place](art/approvals.png)
 
-Orbit runs on a server of your own, and people open it in a browser. Start with the app you need. It works fully by itself. When you need another, add it from inside Orbit.
+Orbit runs on a server of your own, and people open it in a browser. Turn on the apps you need, one or all fifteen. Each works fully without the others.
 
 ## The apps
 
@@ -58,7 +58,7 @@ Orbit runs on a server of your own, and people open it in a browser. Start with 
   </tr>
 </table>
 
-Every app works today, but there is no public download yet. Each has a page on [the website](https://orbit.mawin.dev).
+Each app has a page on [the website](https://orbit.mawin.dev).
 
 ## What comes with it
 

@@ -6,31 +6,31 @@ const app = (id) => APPS.find((a) => a.id === id);
 
 addEventListener("lang", () => draw());
 
-// The system. Whichever app was installed first is in the middle; each later one takes the next free place.
-const SPOTS = [[-35, 205], [150, 205], [35, 300], [230, 300], [100, 300]];
+// The system. Orbit is in the middle, and each app that is turned on takes the next free place around it.
+const SPOTS = [[-45, 205], [135, 300], [15, 300], [195, 205], [75, 205], [255, 300]];
 const chosen = ["invoice", "workflow", "knowledge"], places = new Map(), els = new Map(), sky = $("#sky");
 let turn = 0;
-for (const id of PICK) {
-  const g = document.createElementNS("http://www.w3.org/2000/svg", "g"), w = app(id).name.length * 11.5 + 26;
-  g.innerHTML = `<circle r="50" cy="4" fill="#0B1E73" opacity=".35"/><circle r="50" fill="#fff"/><clipPath id="c-${id}"><circle r="44"/></clipPath><image href="icons/${id}.svg" x="-44" y="-44" width="88" height="88" clip-path="url(#c-${id})"/><rect x="${-w / 2}" y="56" width="${w}" height="32" rx="16" fill="#fff"/><text y="78" text-anchor="middle" font-size="18" font-weight="600" fill="#14172B">${app(id).name}</text>`;
+for (const id of ["orbit", ...PICK]) {
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g"), name = app(id)?.name ?? "Orbit", w = name.length * 11.5 + 26;
+  g.innerHTML = `<circle r="50" cy="4" fill="#0B1E73" opacity=".35"/><circle r="50" fill="#fff"/><clipPath id="c-${id}"><circle r="44"/></clipPath><image href="icons/${id}.svg" x="-44" y="-44" width="88" height="88" clip-path="url(#c-${id})"/><rect x="${-w / 2}" y="56" width="${w}" height="32" rx="16" fill="#fff"/><text y="78" text-anchor="middle" font-size="18" font-weight="600" fill="#14172B">${name}</text>`;
   sky.append(g);
-  els.set(id, g);
+  if (id === "orbit") { g.style.setProperty("--a", "0deg"); g.style.setProperty("--r", "0px"); g.style.setProperty("--s", 1.45); } else els.set(id, g);
 }
 function draw() {
-  const [first, ...rest] = chosen, n = chosen.length, th = root.dataset.lang === "th", names = rest.map((id) => app(id).name);
-  for (const [id] of places) if (!rest.includes(id)) places.delete(id);
-  for (const id of rest) if (!places.has(id)) places.set(id, SPOTS.findIndex((_, i) => ![...places.values()].includes(i)));
+  const n = chosen.length, th = root.dataset.lang === "th", names = chosen.map((id) => app(id).name);
+  for (const [id] of places) if (!chosen.includes(id)) places.delete(id);
+  for (const id of chosen) if (!places.has(id)) places.set(id, SPOTS.findIndex((_, i) => ![...places.values()].includes(i)));
   for (const [id, g] of els) {
-    const [a, r] = id === first ? [0, 0] : SPOTS[places.get(id)] ?? [0, 460];
-    g.style.setProperty("--a", `${a}deg`); g.style.setProperty("--r", `${r}px`); g.style.setProperty("--s", id === first ? 1.45 : 1);
+    const [a, r] = SPOTS[places.get(id)] ?? [0, 460];
+    g.style.setProperty("--a", `${a}deg`); g.style.setProperty("--r", `${r}px`); g.style.setProperty("--s", 1);
     g.style.opacity = chosen.includes(id) ? 1 : 0;
   }
   sky.style.setProperty("--t", `${turn}deg`);
-  $("#orbit").setAttribute("aria-label", th ? `${app(first).name} อยู่ตรงกลาง${names.length ? ` มี ${names.join(", ")} โคจรรอบ` : ""}` : `${app(first).name} in the centre${names.length ? `, with ${names.join(", ")} in orbit` : ""}`);
-  $("#result").innerHTML = n === 1
-    ? two([`<b>${app(first).name} is installed.</b> It works fully on its own.`, `<b>ติดตั้ง ${app(first).name} แล้ว</b> ใช้งานได้ครบในตัวเอง`])
-    : two([`<b>You installed ${app(first).name}.</b> The other ${n === 2 ? "one was" : `${n - 1} were`} added from inside it.`, `<b>คุณติดตั้ง ${app(first).name}</b> ส่วนอีก ${n - 1} แอปเพิ่มจากข้างใน`]);
-  for (const b of document.querySelectorAll("#pick button")) { const on = chosen.includes(b.dataset.id); b.setAttribute("aria-pressed", on); b.disabled = on && n === 1; }
+  $("#orbit").setAttribute("aria-label", th ? `Orbit อยู่ตรงกลาง${n ? ` มี ${names.join(", ")} อยู่รอบ ๆ` : ""}` : `Orbit in the middle${n ? `, with ${names.join(", ")} around it` : ""}`);
+  $("#result").innerHTML = n
+    ? two([`<b>${n === 1 ? "1 app is" : `${n} apps are`} on.</b> One address, one sign-in.`, `<b>เปิดใช้ ${n} แอป</b> ที่อยู่เว็บเดียว บัญชีเดียว`])
+    : two(["<b>No app is on.</b> Choose the first one.", "<b>ยังไม่ได้เปิดแอป</b> ลองเลือกแอปแรก"]);
+  for (const b of document.querySelectorAll("#pick button")) b.setAttribute("aria-pressed", chosen.includes(b.dataset.id));
 }
 $("#pick").innerHTML = PICK.map((id) => `<button type="button" data-id="${id}"><img src="icons/${id}.svg" alt="" width="28" height="28">${app(id).name}</button>`).join("");
 $("#pick").addEventListener("click", (e) => {
@@ -43,7 +43,7 @@ $("#pick").addEventListener("click", (e) => {
 });
 draw();
 
-// The planned "Add apps" screen, shown working.
+// The "Add apps" screen, shown working.
 const shop = $("#shop"), SHOP = ["workflow", "knowledge", "inventory"], added = new Set(["workflow"]);
 const drawShop = () => {
   $("#side").innerHTML = ["invoice", ...SHOP.filter((id) => added.has(id))].map((id) => `<li><img src="icons/${id}.svg" alt="" width="32" height="32">${app(id).name}</li>`).join("");
@@ -53,5 +53,4 @@ shop.innerHTML = SHOP.map((id) => `<li><img src="icons/${id}.svg" alt="" width="
 shop.addEventListener("click", (e) => { const id = e.target.closest("button")?.dataset.id; if (!id) return; if (!added.delete(id)) added.add(id); drawShop(); });
 drawShop();
 
-const STATUS = { ready: ["Working today", "ใช้งานได้แล้ว"], next: ["Next up", "ลำดับถัดไป"] };
-$("#families").innerHTML = FAMILIES.map((f) => `<section><h3>${two(f.name)}</h3><ul>${f.apps.map((a) => `<li><img src="icons/${a.id}.svg" alt="" width="64" height="64" loading="lazy"><div><strong><a href="${a.id}/">${a.name}</a></strong><p>${two(a.text)}</p>${STATUS[a.status] ? `<em class="${a.status}">${two(STATUS[a.status])}</em>` : ""}</div></li>`).join("")}</ul></section>`).join("");
+$("#families").innerHTML = FAMILIES.map((f) => `<section><h3>${two(f.name)}</h3><ul>${f.apps.map((a) => `<li><img src="icons/${a.id}.svg" alt="" width="64" height="64" loading="lazy"><div><strong><a href="${a.id}/">${a.name}</a></strong><p>${two(a.text)}</p></div></li>`).join("")}</ul></section>`).join("");
