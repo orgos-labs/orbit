@@ -1,4 +1,4 @@
-import { APPS, FAMILIES, PICK } from "./apps.js";
+import { APPS, FAMILIES, PICK } from "./apps.js?v=d2e2abd4";
 
 const $ = (s) => document.querySelector(s), root = document.documentElement;
 const two = ([en, th]) => `<span lang="en">${en}</span><span lang="th">${th}</span>`;
@@ -28,7 +28,7 @@ function draw() {
   sky.style.setProperty("--t", `${turn}deg`);
   $("#orbit").setAttribute("aria-label", th ? `Orbit อยู่ตรงกลาง${n ? ` มี ${names.join(", ")} อยู่รอบ ๆ` : ""}` : `Orbit in the middle${n ? `, with ${names.join(", ")} around it` : ""}`);
   $("#result").innerHTML = n
-    ? two([`<b>${n === 1 ? "1 app is" : `${n} apps are`} on.</b> One address, one sign-in.`, `<b>เปิดใช้ ${n} แอป</b> ที่อยู่เว็บเดียว บัญชีเดียว`])
+    ? n === 1 ? two(["<b>1 app is on.</b> People open it in a browser.", "<b>เปิดใช้ 1 แอป</b> ทุกคนเปิดใช้ผ่านเบราว์เซอร์"]) : two([`<b>${n} apps are on.</b> All in one website. Sign in once to use them all.`, `<b>เปิดใช้ ${n} แอป</b> ทุกแอปอยู่ในเว็บเดียวกัน เข้าสู่ระบบครั้งเดียวก็ใช้ได้ทุกแอป`])
     : two(["<b>No app is on.</b> Choose the first one.", "<b>ยังไม่ได้เปิดแอป</b> ลองเลือกแอปแรก"]);
   for (const b of document.querySelectorAll("#pick button")) b.setAttribute("aria-pressed", chosen.includes(b.dataset.id));
 }

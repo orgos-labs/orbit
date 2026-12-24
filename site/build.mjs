@@ -1,5 +1,6 @@
 // Writes one page per product from products.js: node site/build.mjs
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { APPS, FAMILIES, MOVED, SCHOOL } from "./apps.js";
@@ -100,3 +101,7 @@ console.log(`${APPS.length} product pages written`);
 // The two large pictures on the organisation's GitHub page are served from here.
 mkdirSync(join(here, "github"), { recursive: true });
 for (const p of ["orbit.png", "approvals.png"]) copyFileSync(join(here, "../art", p), join(here, "github", p));
+// Browsers keep scripts and styles for hours. An address that changes with the contents stops a new page from running an old script.
+const mark = (f) => createHash("sha256").update(readFileSync(join(here, f), "utf8").replaceAll("\r", "")).digest("hex").slice(0, 8), stamp = (f, find) => { const at = join(here, f), old = readFileSync(at, "utf8"), now = old.replace(find, (_, before, name) => `${before}${name}?v=${mark(name)}"`); if (now !== old) writeFileSync(at, now); };
+stamp("main.js", /(from "\.\/)(apps\.js)(?:\?v=\w+)?"/g);
+for (const f of readdirSync(here, { recursive: true }).map(String).filter((x) => x.endsWith(".html"))) stamp(f, /((?:href|src)="(?:\.\.\/|\/)?)(style\.css|lang\.js|main\.js)(?:\?v=\w+)?"/g);
