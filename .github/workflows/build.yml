@@ -52,6 +52,8 @@ jobs:
           cd code; for a in $APPS; do (cd "$a" && quiet "$a" node ../kit/src/build.ts make "$out"); done
           cd orbit-server; quiet server node build.ts --key "$RUNNER_TEMP/orbit-public.pem" --make "$out"; v=$(node -p 'require("./package.json").version')
           quiet image docker build -t "orbit-server:$v" --build-arg "VERSION=$v" --label "org.opencontainers.image.source=https://github.com/$OWNER/orbit" --label "org.opencontainers.image.version=$v" dist/image
+          # The Debian packages in the image must be offered with their source. This collects it.
+          docker run --rm --entrypoint cat "orbit-server:$v" /orbit-server/debian-sources.txt > "$RUNNER_TEMP/debian-sources.txt"; quiet sources node sources.ts "$RUNNER_TEMP/debian-sources.txt" "$out/orbit-server-$v-sources.tar"
           docker save "orbit-server:$v" | gzip -9 > "$out/orbit-server-$v-image.tar.gz"; echo "image kept"
       - name: Put it in the private store
         if: always()

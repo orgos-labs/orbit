@@ -1,7 +1,7 @@
 # Publishes the Docker image of a build that was checked and signed. Customers' servers get it from here.
 name: publish image
 on: { workflow_dispatch: { inputs: { build: { description: "Build to publish, such as build-12", required: true, type: string }, version: { description: "Version of the server, such as 1.0.0", required: true, type: string } } } }
-permissions: { packages: write }
+permissions: { contents: read, packages: write }
 concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   image:
@@ -15,6 +15,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$BUILD" =~ ^build-[0-9]+$ && "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "The build or the version is not written as expected"; exit 1; }
+          # The source of the Debian packages must be public before the image is.
+          GH_TOKEN="$PUSH" gh api "repos/orgos-labs/orbit/releases?per_page=100" --jq '.[] | select(.draft | not) | .assets[].name' | grep -qxF "orbit-server-$V-sources.tar" || { echo "Publish orbit-server-$V-sources.tar in a release first"; exit 1; }
           gh release download "$BUILD" --repo orgos-labs/orbit-builds --pattern "orbit-server-$V-image.tar.gz" --dir "$RUNNER_TEMP"
           docker load -q < "$RUNNER_TEMP/orbit-server-$V-image.tar.gz" > /dev/null; [ "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.version" }}' "orbit-server:$V")" = "$V" ]
           echo "$PUSH" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null
