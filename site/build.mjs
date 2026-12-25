@@ -64,6 +64,18 @@ const html = (a) => {
 `;
 };
 /** SchoolOS stands alone: its own name at the top, no Orbit features, and no word about working together. */
+// SchoolOS has its first release when its signed list is here. The short address only fetches SchoolOS's own installer.
+const SCHOOL_OUT = existsSync(join(here, SCHOOL.id, "api/v1/feed")), SCHOOL_GET = `curl -fsSL ${SITE}/school/install.sh | sudo sh`, SCHOOL_SH = `#!/bin/sh
+# Installs SchoolOS on a Linux server:  ${SCHOOL_GET}
+# The installer itself is in SchoolOS's repository. Options go after "sh -s --", for example: sudo sh -s -- --dir /srv/school
+set -eu
+main() {
+  f=$(mktemp); trap 'rm -f "$f"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/orgos-labs/schoolOS/main/deploy/get.sh -o "$f" || { echo "ERROR: The installer could not be downloaded. Check the internet connection and try again." >&2; exit 1; }
+  sh "$f" "$@"
+}
+main "$@"
+`;
 const separate = (a) => { const p = SEPARATE[a.id]; return `<!doctype html>
 <!-- Written by site/build.mjs. Change products.js instead. -->
 <html lang="en" data-lang="en" data-title-en="${esc(a.name)}: ${esc(p.head[0])}" data-title-th="${esc(a.name)}: ${esc(p.head[1])}">
@@ -83,14 +95,15 @@ const separate = (a) => { const p = SEPARATE[a.id]; return `<!doctype html>
 <a class="skip" href="#main">${two(["Skip to content", "ข้ามไปเนื้อหา"])}</a>
 <div class="top">
   <header><a class="brand" href="./"><img src="../icons/${a.id}.svg" alt="" width="44" height="44">${esc(a.name)}</a><nav><a href="#features">${two(["Features", "ความสามารถ"])}</a></nav><button id="lang" type="button"><span lang="en">ไทย</span><span lang="th">English</span></button></header>
-  <main id="main" class="hero"><div class="say"><h1>${two(p.head)}</h1><p>${two(p.intro)}</p><p class="now">${two(["Needs a Linux server with Docker.", "ต้องใช้เซิร์ฟเวอร์ Linux ที่มี Docker"])}</p></div><figure><div class="shot"><h2>${two(p.screen.title)}</h2>${screen(p.screen)}</div><figcaption>${two(["An example with made-up data.", "ตัวอย่างจากข้อมูลสมมติ"])}</figcaption></figure></main>
+  <main id="main" class="hero"><div class="say"><h1>${two(p.head)}</h1><p>${two(p.intro)}</p>${SCHOOL_OUT ? `<p class="soon">${two(["Install it on your school's server:", "ติดตั้งบนเซิร์ฟเวอร์ของโรงเรียน:"])}</p><pre class="cmd" tabindex="0"><code>${esc(SCHOOL_GET)}</code></pre><p>${two(["You need a 64-bit Linux server with 2 GB of memory and 10 GB of free disk. Everything else is installed for you.", "ต้องมีเซิร์ฟเวอร์ Linux 64 บิต หน่วยความจำ 2 GB และพื้นที่ว่าง 10 GB ที่เหลือระบบติดตั้งให้"])}</p><p class="terms"><a href="https://github.com/orgos-labs/schoolOS/blob/main/LICENSE">${two(["Free for schools. Read the agreement", "ฟรีสำหรับโรงเรียน อ่านข้อตกลงการใช้งาน"])}</a></p>` : `<p class="now">${two(["The first version is not out yet. It will need a Linux server.", "รุ่นแรกยังไม่เปิดให้ดาวน์โหลด จะใช้กับเซิร์ฟเวอร์ Linux"])}</p>`}</div><figure><div class="shot"><h2>${two(p.screen.title)}</h2>${screen(p.screen)}</div><figcaption>${two(["An example with made-up data.", "ตัวอย่างจากข้อมูลสมมติ"])}</figcaption></figure></main>
 </div>
 <section id="features" class="band"><h2>${two(["What it does", "ทำอะไรได้บ้าง"])}</h2><ul class="does">${p.features.map(([t, x]) => `<li><h3>${two(t)}</h3><p>${two(x)}</p></li>`).join("")}</ul></section>
 <footer class="band" style="background:#18404d"><img src="../icons/${a.id}.svg" alt="" width="64" height="64"><div><p>${two(["SchoolOS is a product of its own, made by orgos-labs.", "SchoolOS เป็นผลิตภัณฑ์แยกต่างหาก พัฒนาโดย orgos-labs"])}</p></div><a class="btn" href="../">${two(["See our other products", "ดูผลิตภัณฑ์อื่นของเรา"])}</a></footer>
 </body>
 </html>
 `; };
-{ const d = join(here, SCHOOL.id); rmSync(d, { recursive: true, force: true }); mkdirSync(d); writeFileSync(join(d, "index.html"), separate(SCHOOL)); }
+// This folder also holds the signed list that schools look at (api/v1/feed), so it is never emptied.
+{ const d = join(here, SCHOOL.id); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "index.html"), separate(SCHOOL)); writeFileSync(join(d, "install.sh"), SCHOOL_SH); }
 for (const a of APPS) { const d = join(here, a.id); rmSync(d, { recursive: true, force: true }); mkdirSync(d); writeFileSync(join(d, "index.html"), html(a)); }
 // Addresses that were once public keep working on any host, without server settings.
 for (const [id, to] of Object.entries(MOVED)) { const d = join(here, id); rmSync(d, { recursive: true, force: true }); mkdirSync(d); writeFileSync(join(d, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}/${to}"><meta http-equiv="refresh" content="0; url=../${to}"></head><body><p><a href="../${to}">This page has moved / หน้านี้ย้ายแล้ว</a></p></body></html>\n`); }
