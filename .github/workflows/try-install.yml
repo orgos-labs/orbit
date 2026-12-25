@@ -21,6 +21,8 @@ jobs:
           until_ready() { for _ in $(seq 120); do if get "http://$HOST/health" 2>/dev/null | grep -q '"ready":true'; then return 0; fi; sleep 1; done; echo "Orbit does not answer"; return 1; }
           T
           docker --version; docker compose version; if [ -n "$(docker ps -aq)" ]; then echo "This computer is not clean"; exit 1; fi
+          # Orbit needs ports 80 and 443. On a few of GitHub's computers a program of GitHub sits on 443: https://github.com/actions/runner-images/issues/15496
+          busy=$(sudo ss -Hltnp '( sport = :80 or sport = :443 )'); if [ -n "$busy" ]; then echo "$busy"; echo "::error::Not a fault of Orbit: port 80 or 443 is taken on this computer of GitHub. Start the test again to get another one."; exit 1; fi; echo "ports 80 and 443 are free"
 
       - name: Read what the website offers
         run: |
