@@ -1,0 +1,71 @@
+# Installs Orbit on a clean Linux computer the way a customer does: only from public addresses, without any key.
+# It publishes nothing and changes nothing. The computer is thrown away afterwards.
+name: try the public install
+on: { workflow_dispatch: {} }
+permissions: {}
+concurrency: { group: try-install, cancel-in-progress: true }
+jobs:
+  customer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults: { run: { shell: bash } }
+    env: { SITE: "https://orbit.mawin.dev", HOST: orbit.localhost }
+    steps:
+      - name: Get ready
+        run: |
+          cat > "$RUNNER_TEMP/tools.sh" <<'T'
+          set -euo pipefail
+          JAR="$RUNNER_TEMP/cookies"
+          get() { curl -fsS -m 30 --resolve "*:80:127.0.0.1" -b "$JAR" -c "$JAR" "$@"; }
+          post() { local u=$1; shift; get -H "origin: $(echo "$u" | cut -d/ -f1-3)" -H 'content-type: application/json' -X POST "$u" -d "$1"; }
+          until_ready() { for _ in $(seq 120); do if get "http://$HOST/health" 2>/dev/null | grep -q '"ready":true'; then return 0; fi; sleep 1; done; echo "Orbit does not answer"; return 1; }
+          T
+          docker --version; docker compose version; if [ -n "$(docker ps -aq)" ]; then echo "This computer is not clean"; exit 1; fi
+
+      - name: Read what the website offers
+        run: |
+          . "$RUNNER_TEMP/tools.sh"
+          curl -fsSL "$SITE/catalog.json" -o "$RUNNER_TEMP/catalog.json"
+          jq -r '.apps[].envelope.payload | @base64d | fromjson | .manifest | "\(.id) \(.version)"' "$RUNNER_TEMP/catalog.json" | sort > "$RUNNER_TEMP/offered.txt"
+          cat "$RUNNER_TEMP/offered.txt"; [ "$(wc -l < "$RUNNER_TEMP/offered.txt")" -ge 15 ]
+          page=$(curl -fsSL "$SITE/"); grep -qF 'curl -fsSL https://orbit.mawin.dev/install.sh | sudo sh' <<< "$page"; echo "the website shows the command that comes next"
+
+      - name: Run the command from the website
+        run: |
+          set -euo pipefail
+          curl -fsSL https://orbit.mawin.dev/install.sh | sudo sh > "$RUNNER_TEMP/install.txt" 2>&1 || { tail -40 "$RUNNER_TEMP/install.txt"; exit 1; }
+          code=$(sudo orbit setup | sed -n 's/^Setup code: //p'); [ -n "$code" ]; echo "::add-mask::$code"; echo "$code" > "$RUNNER_TEMP/code"
+          want=$(jq -r .image "$RUNNER_TEMP/catalog.json"); has=$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.version" }}' ghcr.io/orgos-labs/orbit-server:1); echo "server image: $has, offered: $want"; [ "$has" = "$want" ]
+
+      - name: Set it up like in the browser
+        run: |
+          . "$RUNNER_TEMP/tools.sh"; code=$(cat "$RUNNER_TEMP/code")
+          page=$(get http://127.0.0.1/); grep -q "Set up your Orbit server" <<< "$page"
+          text=$(get http://127.0.0.1/agreement); grep -q "Orbit User Agreement" <<< "$text"; echo "the setup page and the agreement open"
+          if post http://127.0.0.1/save "{\"code\":\"$code\",\"domain\":\"$HOST\"}" > /dev/null 2>&1; then echo "It went on without accepting the agreement"; exit 1; fi
+          post http://127.0.0.1/save "{\"code\":\"$code\",\"domain\":\"$HOST\",\"accept\":true}" > /dev/null; until_ready
+          post "http://$HOST/api/setup" "{\"org\":\"Test Shop\",\"name\":\"Olive\",\"email\":\"olive@example.test\",\"password\":\"long enough password\",\"token\":\"$code\"}" > /dev/null
+          people=$(get "http://$HOST/api/people"); grep -q "olive@example.test" <<< "$people"; echo "the first account works"
+
+      - name: Add every app and open it
+        run: |
+          . "$RUNNER_TEMP/tools.sh"
+          while read -r app version <&3; do
+            sudo orbit add "$app" < /dev/null > "$RUNNER_TEMP/add.txt" 2>&1 || { cat "$RUNNER_TEMP/add.txt"; exit 1; }
+            page=$(get -L -H 'accept: text/html' "http://$app.$HOST/"); grep -qi '<html' <<< "$page"; echo "$app $version: added and opens"
+          done 3< "$RUNNER_TEMP/offered.txt"
+          list=$(sudo orbit apps < /dev/null); while read -r app version; do grep -qE "^ *$app +.* ${version//./\\.} +on" <<< "$list" || { echo "$app $version is not in the list of installed apps"; echo "$list"; exit 1; }; done < "$RUNNER_TEMP/offered.txt"
+
+      - name: Turn the server off and on, and make a copy
+        run: |
+          . "$RUNNER_TEMP/tools.sh"
+          sudo orbit backup < /dev/null > /dev/null; copies=$(sudo orbit backups < /dev/null); [ -n "$copies" ]; echo "a copy is made"
+          sudo orbit stop < /dev/null > /dev/null 2>&1; sudo orbit start < /dev/null > /dev/null 2>&1; until_ready
+          people=$(get "http://$HOST/api/people"); grep -q "olive@example.test" <<< "$people"; page=$(get -L -H 'accept: text/html' "http://invoice.$HOST/"); grep -qi '<html' <<< "$page"; echo "everything is still there"
+
+      - name: Say what went wrong
+        if: failure()
+        run: |
+          docker ps -a --format '{{.Names}}: {{.Status}}' || true
+          sudo orbit status < /dev/null || true
+          docker compose -f /opt/orbit/compose.yml logs --tail 40 --no-color || true

@@ -103,7 +103,7 @@ This repository holds the website, the downloads and the steps that build them. 
 |---|---|
 | `site` | The website, in English and Thai |
 | `art` | The pictures on this page |
-| `.github/workflows` | Builds a release from the private code, and publishes the server image |
+| `.github/workflows` | Builds a release from the private code, publishes the server image, and tries the public install on a clean computer |
 
 ## Licence
 
