@@ -50,7 +50,7 @@ export const DAYS = [
     f("OBEC rules", "ตามแนวทาง สพฐ.", "Warns about places, waiting lists and exams for young children.", "เตือนเรื่องจำนวนรับ บัญชีสำรอง และการสอบเข้าของเด็กเล็ก"),
     f("Pre-tests", "สอบ Pre-Test", "Register, pay, print the card, and see the score and rank.", "ลงทะเบียน ชำระเงิน พิมพ์บัตรสอบ ดูคะแนนและอันดับ"),
     f("Study plans and prices", "แผนการเรียนและราคา", "A new price never changes what earlier families agreed to.", "ราคาใหม่ไม่กระทบคนที่สมัครไปก่อน"),
-    f("Fees by QR code", "ค่าเทอมด้วย QR", "PromptPay or bank bill payment with the amount filled in.", "พร้อมเพย์หรือ Bill Payment ใส่ยอดเงินให้แล้ว"),
+    f("Fees by QR code", "ค่าเทอมด้วย QR", "Families enter one number, the student number or national ID, and scan. The amount is filled in.", "ใส่เลขเดียว รหัสนักเรียนหรือเลขประชาชน แล้วสแกนจ่าย ใส่ยอดเงินให้แล้ว"),
     f("Payment slips and receipts", "สลิปและใบเสร็จ", "Finance confirms each one. The same slip cannot be used twice.", "การเงินยืนยันทีละใบ สลิปเดิมใช้ซ้ำไม่ได้") ] },
   { id: "web", letter: ["Fri", "ศ"], colour: "#55a9dd", title: ["The school's website", "เว็บไซต์โรงเรียน"], who: ["For visitors, and whoever looks after the website", "สำหรับบุคคลทั่วไป และผู้ดูแลเว็บไซต์"], shots: [["front", ["The page visitors open first", "หน้าแรกที่บุคคลทั่วไปเห็น"]]], features: [
     f("Your school's look", "รูปลักษณ์ของโรงเรียน", "Name, crest, colours, fonts and page designs. Text always stays readable.", "ชื่อ ตรา สี ฟอนต์ และรูปแบบหน้า ตัวอักษรอ่านออกเสมอ"),

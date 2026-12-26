@@ -59,10 +59,11 @@ A new price never changes what earlier families agreed to.
 
 ## Fees by QR code
 
-PromptPay or bank bill payment with the amount filled in.
+Families enter one number, the student number or national ID, and scan. The amount is filled in.
 
 1. Set **School's PromptPay** or **Biller ID from the bank** under **Billing**.
-2. Choose **Create bills for a term**. Families open **Pay fees** on the website and scan the code.
+2. Under **Families find bills with**, choose the student number, the national ID or either.
+3. Choose **Create bills for a term**. Families open **Pay fees** on the website, enter that number and scan the code.
 
 ## Payment slips and receipts
 

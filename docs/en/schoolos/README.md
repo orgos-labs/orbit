@@ -79,7 +79,7 @@ For admissions, finance and new families
 | OBEC rules | Warns about places, waiting lists and exams for young children. |
 | Pre-tests | Register, pay, print the card, and see the score and rank. |
 | Study plans and prices | A new price never changes what earlier families agreed to. |
-| Fees by QR code | PromptPay or bank bill payment with the amount filled in. |
+| Fees by QR code | Families enter one number, the student number or national ID, and scan. The amount is filled in. |
 | Payment slips and receipts | Finance confirms each one. The same slip cannot be used twice. |
 
 ### The school's website

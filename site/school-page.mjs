@@ -7,7 +7,7 @@ export function schoolPage({ here, SITE, esc, two, out, get }) {
   const total = DAYS.reduce((n, d) => n + d.features.length, 0), rows = Math.max(...DAYS.map((d) => d.features.length)), manual = existsSync(join(here, "school/manual.pdf"));
   const shot = ([name, text, phone]) => `<figure class="${phone ? "phone" : "wide"}"><img src="img/${name}.webp" alt="${esc(text[1])}" ${phone ? 'width="780" height="1560"' : 'width="1860" height="1170"'} loading="lazy"><figcaption>${two(text)}</figcaption></figure>`;
   const install = out
-    ? `<p>${two(["Install it on the school's server with one command:", "ติดตั้งบนเซิร์ฟเวอร์ของโรงเรียนด้วยคำสั่งเดียว:"])}</p><pre tabindex="0"><code>${esc(get)}</code></pre><p class="small"><a href="https://github.com/orgos-labs/schoolOS/blob/main/LICENSE">${two(["Free for schools. Read the agreement", "ฟรีสำหรับโรงเรียน อ่านข้อตกลงการใช้งาน"])}</a></p>`
+    ? `<p>${two(["Install it on the school's server with one command:", "ติดตั้งบนเซิร์ฟเวอร์ของโรงเรียนด้วยคำสั่งเดียว:"])}</p><pre tabindex="0"><code>${esc(get)}</code></pre><p class="small"><a href="https://github.com/orgos-labs/schoolOS#agreement">${two(["Free for schools. Read the agreement", "ฟรีสำหรับโรงเรียน อ่านข้อตกลงการใช้งาน"])}</a></p>`
     : `<p class="status">${two(["The first version is not out yet. It will be free for schools.", "รุ่นแรกยังไม่เปิดให้ดาวน์โหลด โรงเรียนจะใช้ได้ฟรี"])}</p>`;
   return `<!doctype html>
 <!-- Written by site/build.mjs. Change school.js or school-page.mjs instead. -->
