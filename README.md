@@ -58,7 +58,7 @@ Orbit runs on a server of your own, and people open it in a browser. Turn on the
   </tr>
 </table>
 
-Each app has a page on [the website](https://orbit.mawin.dev).
+Each app has a page on [the website](https://orbit.mawin.dev), and [step-by-step documentation](docs/en/README.md) ([ภาษาไทย](docs/th/README.md)).
 
 ## What comes with it
 
@@ -102,6 +102,7 @@ This repository holds the website, the downloads and the steps that build them. 
 | Folder | What it holds |
 |---|---|
 | `site` | The website, in English and Thai |
+| `docs` | How to use every app, in English and Thai |
 | `art` | The pictures on this page |
 | `.github/workflows` | Builds a release from the private code, publishes the server image, and tries the public install on a clean computer |
 
@@ -111,4 +112,4 @@ Free to use, at home and at work. Not open source. The [user agreement](LICENSE)
 
 © 2026 orgos-labs
 
-The font, IBM Plex Sans Thai, is under the [SIL Open Font License](site/fonts/LICENSE).
+The fonts, IBM Plex Sans Thai, Mitr and Sarabun, are under the [SIL Open Font License](site/fonts/LICENSE).

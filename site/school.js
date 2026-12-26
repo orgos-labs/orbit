@@ -1,0 +1,87 @@
+// Everything SchoolOS does, for its page. Each line: name in English and Thai, then what it does in English and Thai.
+// The six groups are the columns of the timetable at the top, in the traditional Thai colour of each day.
+const f = (en, th, den, dth) => ({ name: [en, th], text: [den, dth] });
+export const HEAD = ["One website that runs the whole school", "เว็บไซต์เดียว ดูแลได้ทั้งโรงเรียน"];
+export const INTRO = ["Classes, scores, parents, office papers, admissions and the public website, in Thai and English. It runs on the school's own server, and nobody else has a copy of the data.", "ห้องเรียน คะแนน ผู้ปกครอง งานสารบรรณ รับสมัคร และหน้าเว็บโรงเรียน ใช้ได้ทั้งภาษาไทยและอังกฤษ ทำงานบนเซิร์ฟเวอร์ของโรงเรียนเอง ไม่มีใครอื่นมีสำเนาข้อมูล"];
+export const DAYS = [
+  { id: "class", letter: ["Mon", "จ"], colour: "#f7c600", title: ["Teaching", "งานสอน"], who: ["For class and subject teachers", "สำหรับครูประจำชั้นและครูผู้สอน"], shots: [["scores", ["Scores, typed or pasted from Excel", "ตารางคะแนน พิมพ์เองหรือวางจาก Excel"]], ["attendance", ["Attendance on a phone", "เช็กชื่อบนโทรศัพท์"], true]], features: [
+    f("Attendance", "เช็กชื่อ", "For the whole day, morning assembly or one lesson. Mark everyone present, then change only those who are not.", "ทั้งวัน ตอนเข้าแถว หรือรายคาบ กดให้มาครบก่อน แล้วแก้เฉพาะคนที่ไม่มา"),
+    f("Scores", "กรอกคะแนน", "Units, midterm, final, desired characteristics and reading. Saved as you type.", "คะแนนหน่วย กลางภาค ปลายภาค คุณลักษณะ และการอ่าน บันทึกให้ขณะพิมพ์"),
+    f("Scores into SGS", "ส่งคะแนนเข้า SGS", "A Chrome extension fills in the SGS page. The teacher checks it and saves.", "ส่วนขยาย Chrome กรอกหน้า SGS ให้ ครูตรวจแล้วกดบันทึกเอง"),
+    f("Classes and timetables", "ห้องเรียนและตารางสอน", "One timetable for students, teachers and rooms.", "ตารางเดียวใช้ทั้งนักเรียน ครู และห้อง"),
+    f("Students from Excel", "นำเข้านักเรียนจาก Excel", "Paste the whole list, see what changes, then confirm.", "วางรายชื่อทั้งตาราง ดูก่อนว่าอะไรเปลี่ยน แล้วจึงยืนยัน"),
+    f("Clubs and electives", "ชุมนุมและวิชาเลือก", "The whole school chooses at once. Free places update every second, and a club never takes too many.", "เลือกพร้อมกันทั้งโรงเรียน ที่ว่างเปลี่ยนให้เห็นทุกวินาที และไม่มีทางรับเกิน"),
+    f("Club attendance and results", "เช็กชื่อและผลชุมนุม", "Advisers take attendance and give pass or not pass.", "ครูที่ปรึกษาเช็กชื่อและให้ผ่านหรือไม่ผ่าน"),
+    f("Calendar and holidays", "ปฏิทินและวันหยุด", "Holidays are used for leave and room booking too.", "วันหยุดใช้กับการนับวันลาและการจองห้องด้วย"),
+    f("A new term", "ขึ้นภาคเรียนใหม่", "Copies classes and moves students up. Old terms stay.", "คัดลอกห้องและเลื่อนชั้นให้ ข้อมูลภาคเรียนเก่ายังอยู่") ] },
+  { id: "family", letter: ["Tue", "อ"], colour: "#f08bb4", title: ["Families and care", "ผู้ปกครองและการดูแล"], who: ["For parents, students, class teachers and counsellors", "สำหรับผู้ปกครอง นักเรียน ครูประจำชั้น และครูแนะแนว"], shots: [["child", ["What a parent sees", "หน้าที่ผู้ปกครองเห็น"], true], ["clubs", ["A student chooses a club", "นักเรียนเลือกชุมนุม"], true]], features: [
+    f("Parent accounts", "บัญชีผู้ปกครอง", "A printed slip with a one-time code. Each parent sees only their own children.", "ใบรหัสใช้ครั้งเดียวจากโรงเรียน เห็นเฉพาะลูกของตน"),
+    f("Student accounts", "บัญชีนักเรียน", "Printed for a whole class. The first password must be changed.", "พิมพ์ใบบัญชีทั้งห้อง และต้องเปลี่ยนรหัสผ่านครั้งแรก"),
+    f("Attendance for parents", "ดูการมาเรียน", "Every day this term, with an alert when a child is absent or late.", "ทุกวันของภาคเรียนนี้ พร้อมแจ้งเตือนเมื่อขาดหรือสาย"),
+    f("Leave for a child", "ใบลานักเรียน", "Sent with a photo of the medical certificate. Approval marks the attendance.", "ส่งพร้อมรูปใบรับรองแพทย์ เมื่ออนุมัติแล้วลงเช็กชื่อให้เอง"),
+    f("Documents from the school", "ขอเอกสารโรงเรียน", "Ask online, and see when it is ready to collect.", "ขอออนไลน์ และรู้ว่ามารับได้วันไหน"),
+    f("Conduct points", "คะแนนความประพฤติ", "Your school's own reasons and points. Families see the reason too.", "ใช้เหตุผลและคะแนนตามระเบียบของโรงเรียน ครอบครัวเห็นเหตุผลด้วย"),
+    f("Screening", "ผลคัดกรอง", "Normal, at risk or needs help, for a whole class on one page.", "ปกติ เสี่ยง หรือมีปัญหา ใส่ทั้งห้องได้ในหน้าเดียว"),
+    f("Home visits and talks", "เยี่ยมบ้านและโฮมรูม", "Notes and pictures only the class teacher and counsellors can open.", "บันทึกและรูปที่เปิดได้เฉพาะครูประจำชั้นและครูแนะแนว"),
+    f("Referral and counselling", "ส่งต่อและให้คำปรึกษา", "Counselling notes open only to counsellors. Every opening is recorded.", "บันทึกการให้คำปรึกษาอ่านได้เฉพาะครูแนะแนว ทุกครั้งที่เปิดถูกบันทึก"),
+    f("Deleted on time", "ลบเมื่อครบกำหนด", "Care records are deleted after a student leaves, when the school says so.", "ข้อมูลการดูแลถูกลบหลังนักเรียนออก ตามจำนวนปีที่โรงเรียนกำหนด") ] },
+  { id: "office", letter: ["Wed", "พ"], colour: "#58a86a", title: ["Office papers and staff", "งานสารบรรณและบุคลากร"], who: ["For all staff, heads of group and school leaders", "สำหรับบุคลากรทุกคน หัวหน้ากลุ่ม และผู้บริหาร"], shots: [["memo", ["A memo with every comment and signature", "บันทึกข้อความพร้อมความเห็นและลายเซ็นครบทุกคน"]]], features: [
+    f("Memos", "บันทึกข้อความ", "Written, sent up, commented on and decided online. Laid out as a memo with Thai numerals.", "เขียน เสนอแฟ้ม ให้ความเห็น และสั่งการในระบบ จัดหน้าตามแบบและใช้เลขไทย"),
+    f("Signatures", "ลายเซ็น", "Added by themselves when someone sends or decides. Only the owner can change theirs.", "ใส่ให้เองเมื่อเสนอหรือสั่งการ เจ้าของเท่านั้นที่เปลี่ยนได้"),
+    f("Outgoing letters", "หนังสือส่งราชการ", "The next number, with ว for several offices, or one number for each.", "ออกเลขถัดไป ใช้เลข ว เมื่อส่งหลายแห่ง หรือแยกแห่งละเลข"),
+    f("Orders and notices", "คำสั่งและประกาศ", "Numbered in order, even when many people press at once.", "ออกเลขเรียงกันไม่ซ้ำ แม้หลายคนกดพร้อมกัน"),
+    f("Certificates and awards", "หนังสือรับรองและเกียรติบัตร", "Paste a list of names, and each gets its own number.", "วางรายชื่อจาก Excel ทุกชื่อได้เลขของตัวเอง"),
+    f("Incoming letters", "ทะเบียนหนังสือรับ", "From the school clerk to a group to a person, and back when it is not theirs.", "จากสารบรรณกลางไปกลุ่มและเจ้าหน้าที่ ส่งคืนได้เมื่อไม่ใช่งานของกลุ่ม"),
+    f("Circulars", "หนังสือเวียน", "To everyone, a group or some people, and see who has read it.", "ส่งถึงทุกคน เป็นกลุ่ม หรือรายคน และดูได้ว่าใครรับทราบแล้ว"),
+    f("Leaders today", "ผู้บริหารวันนี้", "Who is at school, and who is away.", "ใครอยู่ ใครไปราชการ"),
+    f("Room booking", "จองห้อง", "Lessons already block their rooms. Two bookings can never overlap.", "คาบเรียนกันห้องไว้ให้แล้ว จองซ้อนกันไม่ได้"),
+    f("Vehicles", "ขอใช้รถ", "Ask for a trip. Someone gives a vehicle and a driver.", "ขอใช้รถ ผู้รับผิดชอบจัดรถและพนักงานขับ"),
+    f("Repairs", "แจ้งซ่อม", "With a picture. Dangerous ones come first.", "ส่งพร้อมรูป เรื่องอันตรายขึ้นก่อน"),
+    f("Staff leave", "ใบลาบุคลากร", "Counted by government year, without holidays. Yearly summary to print.", "นับตามปีงบประมาณ ไม่รวมวันหยุด พิมพ์สรุปทั้งปีได้"),
+    f("Personnel records", "ข้อมูลบุคลากร", "Academic standing, subjects, decorations and who retires in the next 10 years.", "วิทยฐานะ วิชาเอก เครื่องราชอิสริยาภรณ์ และผู้เกษียณใน 10 ปี"),
+    f("Budget", "งบประมาณ", "Given, spent and left for each plan. A plan cannot go below zero.", "งบที่ได้รับ ใช้ไป และคงเหลือของแต่ละแผนงาน ใช้เกินไม่ได้"),
+    f("Pay slips", "สลิปเงินเดือน", "A whole month added at once. Only the owner can open one.", "เพิ่มได้ทั้งเดือนในครั้งเดียว เปิดได้เฉพาะเจ้าของ") ] },
+  { id: "admit", letter: ["Thu", "พฤ"], colour: "#f08a2c", title: ["Admissions and money", "รับสมัครและการเงิน"], who: ["For admissions, finance and new families", "สำหรับงานรับสมัคร การเงิน และครอบครัวที่สมัครเรียน"], shots: [["admissions", ["One round, step by step", "ทำทีละขั้นในหน้าเดียว"]], ["fees", ["Paying fees", "ชำระค่าเทอม"], true]], features: [
+    f("Online applications", "สมัครเรียนออนไลน์", "With photos of the documents. Families need no account.", "แนบรูปเอกสารได้ ครอบครัวไม่ต้องมีบัญชี"),
+    f("Checking documents", "ตรวจเอกสาร", "Accept, refuse, or ask for one document again.", "ผ่าน ไม่ผ่าน หรือขอเอกสารบางใบใหม่"),
+    f("Exam numbers and seats", "เลขสอบและที่นั่ง", "Rooms are filled for you.", "จัดห้องสอบและที่นั่งให้"),
+    f("Ranking and drawing lots", "จัดอันดับและจับสลาก", "Anyone can check a draw with its code.", "ตรวจสอบการจับสลากย้อนหลังได้จากรหัส"),
+    f("Results and waiting list", "ประกาศผลและบัญชีสำรอง", "Each family sees its own score, and confirms the place.", "แต่ละครอบครัวเห็นคะแนนของตน และยืนยันสิทธิ์"),
+    f("OBEC rules", "ตามแนวทาง สพฐ.", "Warns about places, waiting lists and exams for young children.", "เตือนเรื่องจำนวนรับ บัญชีสำรอง และการสอบเข้าของเด็กเล็ก"),
+    f("Pre-tests", "สอบ Pre-Test", "Register, pay, print the card, and see the score and rank.", "ลงทะเบียน ชำระเงิน พิมพ์บัตรสอบ ดูคะแนนและอันดับ"),
+    f("Study plans and prices", "แผนการเรียนและราคา", "A new price never changes what earlier families agreed to.", "ราคาใหม่ไม่กระทบคนที่สมัครไปก่อน"),
+    f("Fees by QR code", "ค่าเทอมด้วย QR", "PromptPay or bank bill payment with the amount filled in.", "พร้อมเพย์หรือ Bill Payment ใส่ยอดเงินให้แล้ว"),
+    f("Payment slips and receipts", "สลิปและใบเสร็จ", "Finance confirms each one. The same slip cannot be used twice.", "การเงินยืนยันทีละใบ สลิปเดิมใช้ซ้ำไม่ได้") ] },
+  { id: "web", letter: ["Fri", "ศ"], colour: "#55a9dd", title: ["The school's website", "เว็บไซต์โรงเรียน"], who: ["For visitors, and whoever looks after the website", "สำหรับบุคคลทั่วไป และผู้ดูแลเว็บไซต์"], shots: [["front", ["The page visitors open first", "หน้าแรกที่บุคคลทั่วไปเห็น"]]], features: [
+    f("Your school's look", "รูปลักษณ์ของโรงเรียน", "Name, crest, colours, fonts and page designs. Text always stays readable.", "ชื่อ ตรา สี ฟอนต์ และรูปแบบหน้า ตัวอักษรอ่านออกเสมอ"),
+    f("Pages you arrange", "จัดหน้าเอง", "Drag and resize widgets, separately for phone, tablet and computer.", "ลากและปรับขนาดวิดเจ็ต แยกตามโทรศัพท์ แท็บเล็ต และคอมพิวเตอร์"),
+    f("News and albums", "ข่าวและอัลบั้มภาพ", "Up to 60 pictures each, shown and hidden on the days you choose.", "ข่าวละไม่เกิน 60 รูป เริ่มแสดงและเลิกแสดงตามวันที่ตั้ง"),
+    f("Downloads", "ดาวน์โหลดเอกสาร", "For everyone, for staff, or for people who signed in.", "สำหรับทุกคน เฉพาะบุคลากร หรือเฉพาะผู้ที่เข้าสู่ระบบ"),
+    f("Staff directory", "ทำเนียบบุคลากร", "Names, positions and photos. Phone numbers stay inside.", "ชื่อ ตำแหน่ง และรูป ไม่แสดงเบอร์โทรต่อคนนอก"),
+    f("Public timetables", "ตารางเรียนสาธารณะ", "By class or room, with or without teachers' names.", "ดูตามห้องเรียนหรือห้อง จะแสดงชื่อครูหรือไม่ก็ได้"),
+    f("Questions and complaints", "ติดต่อและร้องเรียน", "No name needed. A code lets the sender read the answer.", "ไม่ต้องบอกชื่อ ใช้รหัสกลับมาอ่านคำตอบ"),
+    f("Thai and English", "ไทยและอังกฤษ", "Each person picks a language.", "แต่ละคนเลือกภาษาเอง"),
+    f("Large text", "ตัวอักษรใหญ่", "Up to 200%, and it follows the phone's own setting.", "ขยายได้ถึง 200% และตามที่ตั้งไว้ในโทรศัพท์"),
+    f("Phone, tablet and computer", "ใช้ได้ทุกอุปกรณ์", "Nothing to install. It can be added to the home screen.", "ไม่ต้องติดตั้ง เพิ่มไว้ที่หน้าจอโฮมได้") ] },
+  { id: "system", letter: ["Sat", "ส"], colour: "#9a7bc8", title: ["Running it safely", "ดูแลระบบอย่างปลอดภัย"], who: ["For the administrator", "สำหรับผู้ดูแลระบบ"], shots: [["updates", ["Every setting starts from one page", "ทุกการตั้งค่าเริ่มจากหน้าเดียว"]]], features: [
+    f("One command to install", "ติดตั้งคำสั่งเดียว", "It installs what is missing and asks nothing.", "ติดตั้งสิ่งที่ขาดให้ และไม่ถามอะไร"),
+    f("Updates you approve", "อัปเดตเมื่ออนุมัติ", "Signed by us, backed up first, and undone if something goes wrong.", "มีลายเซ็นดิจิทัล สำรองข้อมูลก่อน และย้อนกลับเมื่อมีปัญหา"),
+    f("Backups that are tested", "สำรองและทดสอบ", "Every night. Each one is restored as a test.", "ทุกคืน และทดลองกู้คืนทุกชุด"),
+    f("Roles and permissions", "ตำแหน่งและสิทธิ์", "Make your own roles. Every page and every change checks them.", "สร้างตำแหน่งเองได้ ทุกหน้าและทุกการแก้ไขตรวจสิทธิ์"),
+    f("Authenticator app", "แอปยืนยันตัวตน", "Needed for staff at every sign-in.", "บุคลากรต้องใช้ทุกครั้งที่เข้าสู่ระบบ"),
+    f("Check against robots", "ป้องกันบอต", "Cloudflare Turnstile on every form visitors use, when you turn it on.", "Cloudflare Turnstile ในทุกแบบฟอร์มสำหรับบุคคลทั่วไป เมื่อโรงเรียนเปิดใช้"),
+    f("Encrypted records", "เข้ารหัสข้อมูลสำคัญ", "Identity numbers, documents, care records, messages, memos and pay slips.", "เลขประจำตัว เอกสาร การดูแล ข้อความ บันทึกข้อความ และสลิปเงินเดือน"),
+    f("Activity log", "บันทึกการใช้งาน", "Who did what and when. It cannot be edited.", "ใครทำอะไรเมื่อไร แก้ไขไม่ได้"),
+    f("Your own address", "ชื่อเว็บไซต์ของโรงเรียน", "With a certificate that renews itself, or only inside the school.", "ใบรับรองต่ออายุเอง หรือจะใช้เฉพาะภายในโรงเรียนก็ได้"),
+    f("Room to grow", "ขยายได้", "Add more copies of the website or your own PostgreSQL and storage.", "เพิ่มจำนวนเว็บไซต์ หรือใช้ PostgreSQL และที่เก็บไฟล์ของตัวเอง") ] },
+];
+/** What a school has to have. The last part says whether it can be left out. */
+export const NEEDS = [
+  [["A server", "เซิร์ฟเวอร์"], ["64-bit Linux, 2 GB of memory and 10 GB of free disk, with ports 80 and 443 free. An old computer or a rented server both work.", "Linux 64 บิต หน่วยความจำ 2 GB พื้นที่ว่าง 10 GB และพอร์ต 80 กับ 443 ว่าง ใช้คอมพิวเตอร์เก่าหรือเช่าเซิร์ฟเวอร์ก็ได้"], true],
+  [["An authenticator app for staff", "แอปยืนยันตัวตนสำหรับบุคลากร"], ["Such as Google Authenticator, on each person's phone.", "เช่น Google Authenticator ในโทรศัพท์ของแต่ละคน"], true],
+  [["A place for copies of backups", "ที่เก็บสำเนาข้อมูลสำรอง"], ["Another computer or drive. Backups on the same server are lost with it.", "คอมพิวเตอร์หรือไดรฟ์อีกเครื่อง ถ้าเก็บไว้ในเซิร์ฟเวอร์เดียวกันจะหายไปพร้อมกัน"], true],
+  [["A domain name", "ชื่อโดเมน"], ["To open it from outside the school. Without one it works on the school's own network.", "เพื่อเปิดจากนอกโรงเรียน ถ้าไม่มีก็ใช้ได้ในเครือข่ายของโรงเรียน"], false],
+  [["Google Chrome on a computer", "Google Chrome บนคอมพิวเตอร์"], ["Only for sending scores to SGS.", "เฉพาะการส่งคะแนนเข้า SGS"], false],
+  [["A PromptPay number or bank biller ID", "พร้อมเพย์หรือ Biller ID"], ["Only for taking fees by QR code.", "เฉพาะการรับค่าเทอมด้วย QR"], false],
+  [["A free Cloudflare account", "บัญชี Cloudflare แบบฟรี"], ["Only for the check against robots.", "เฉพาะการป้องกันบอต"], false],
+];

@@ -4,7 +4,8 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { APPS, FAMILIES, MOVED, SCHOOL } from "./apps.js";
-import { PRODUCTS, SEPARATE } from "./products.js";
+import { PRODUCTS } from "./products.js";
+import { schoolPage } from "./school-page.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url)), SITE = "https://orbit.mawin.dev";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -63,47 +64,20 @@ const html = (a) => {
 </html>
 `;
 };
-/** SchoolOS stands alone: its own name at the top, no Orbit features, and no word about working together. */
 // SchoolOS has its first release when its signed list is here. The short address only fetches SchoolOS's own installer.
 const SCHOOL_OUT = existsSync(join(here, SCHOOL.id, "api/v1/feed")), SCHOOL_GET = `curl -fsSL ${SITE}/school/install.sh | sudo sh`, SCHOOL_SH = `#!/bin/sh
 # Installs SchoolOS on a Linux server:  ${SCHOOL_GET}
-# The installer itself is in SchoolOS's repository. Options go after "sh -s --", for example: sudo sh -s -- --dir /srv/school
+# The installer itself comes with each release of SchoolOS. Options go after "sh -s --", for example: sudo sh -s -- --dir /srv/school
 set -eu
 main() {
   f=$(mktemp); trap 'rm -f "$f"' EXIT
-  curl -fsSL https://raw.githubusercontent.com/orgos-labs/schoolOS/main/deploy/get.sh -o "$f" || { echo "ERROR: The installer could not be downloaded. Check the internet connection and try again." >&2; exit 1; }
+  curl -fsSL https://github.com/orgos-labs/schoolOS/releases/latest/download/get.sh -o "$f" || { echo "ERROR: The installer could not be downloaded. Check the internet connection and try again." >&2; exit 1; }
   sh "$f" "$@"
 }
 main "$@"
 `;
-const separate = (a) => { const p = SEPARATE[a.id]; return `<!doctype html>
-<!-- Written by site/build.mjs. Change products.js instead. -->
-<html lang="en" data-lang="en" data-title-en="${esc(a.name)}: ${esc(p.head[0])}" data-title-th="${esc(a.name)}: ${esc(p.head[1])}">
-<head>
-<meta charset="utf-8">
-<title>${esc(a.name)}: ${esc(p.head[0])}</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="${esc(p.intro[0])}">
-<meta name="theme-color" content="${a.color}">
-<link rel="canonical" href="${SITE}/${a.id}/">
-<meta property="og:title" content="${esc(a.name)}"><meta property="og:description" content="${esc(p.intro[0])}"><meta property="og:url" content="${SITE}/${a.id}/">
-<link rel="icon" href="../icons/${a.id}.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css">
-<script src="../lang.js"></script>
-</head>
-<body class="product" style="--app:${a.color}">
-<a class="skip" href="#main">${two(["Skip to content", "ข้ามไปเนื้อหา"])}</a>
-<div class="top">
-  <header><a class="brand" href="./"><img src="../icons/${a.id}.svg" alt="" width="44" height="44">${esc(a.name)}</a><nav><a href="#features">${two(["Features", "ความสามารถ"])}</a></nav><button id="lang" type="button"><span lang="en">ไทย</span><span lang="th">English</span></button></header>
-  <main id="main" class="hero"><div class="say"><h1>${two(p.head)}</h1><p>${two(p.intro)}</p>${SCHOOL_OUT ? `<p class="soon">${two(["Install it on your school's server:", "ติดตั้งบนเซิร์ฟเวอร์ของโรงเรียน:"])}</p><pre class="cmd" tabindex="0"><code>${esc(SCHOOL_GET)}</code></pre><p>${two(["You need a 64-bit Linux server with 2 GB of memory and 10 GB of free disk. Everything else is installed for you.", "ต้องมีเซิร์ฟเวอร์ Linux 64 บิต หน่วยความจำ 2 GB และพื้นที่ว่าง 10 GB ที่เหลือระบบติดตั้งให้"])}</p><p class="terms"><a href="https://github.com/orgos-labs/schoolOS/blob/main/LICENSE">${two(["Free for schools. Read the agreement", "ฟรีสำหรับโรงเรียน อ่านข้อตกลงการใช้งาน"])}</a></p>` : `<p class="now">${two(["The first version is not out yet. It will need a Linux server.", "รุ่นแรกยังไม่เปิดให้ดาวน์โหลด จะใช้กับเซิร์ฟเวอร์ Linux"])}</p>`}</div><figure><div class="shot"><h2>${two(p.screen.title)}</h2>${screen(p.screen)}</div><figcaption>${two(["An example with made-up data.", "ตัวอย่างจากข้อมูลสมมติ"])}</figcaption></figure></main>
-</div>
-<section id="features" class="band"><h2>${two(["What it does", "ทำอะไรได้บ้าง"])}</h2><ul class="does">${p.features.map(([t, x]) => `<li><h3>${two(t)}</h3><p>${two(x)}</p></li>`).join("")}</ul></section>
-<footer class="band" style="background:#18404d"><img src="../icons/${a.id}.svg" alt="" width="64" height="64"><div><p>${two(["SchoolOS is a product of its own, made by orgos-labs.", "SchoolOS เป็นผลิตภัณฑ์แยกต่างหาก พัฒนาโดย orgos-labs"])}</p></div><a class="btn" href="../">${two(["See our other products", "ดูผลิตภัณฑ์อื่นของเรา"])}</a></footer>
-</body>
-</html>
-`; };
 // This folder also holds the signed list that schools look at (api/v1/feed), so it is never emptied.
-{ const d = join(here, SCHOOL.id); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "index.html"), separate(SCHOOL)); writeFileSync(join(d, "install.sh"), SCHOOL_SH); }
+{ const d = join(here, SCHOOL.id); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "index.html"), schoolPage({ here, SITE, esc, two, out: SCHOOL_OUT, get: SCHOOL_GET })); writeFileSync(join(d, "install.sh"), SCHOOL_SH); }
 for (const a of APPS) { const d = join(here, a.id); rmSync(d, { recursive: true, force: true }); mkdirSync(d); writeFileSync(join(d, "index.html"), html(a)); }
 // Addresses that were once public keep working on any host, without server settings.
 for (const [id, to] of Object.entries(MOVED)) { const d = join(here, id); rmSync(d, { recursive: true, force: true }); mkdirSync(d); writeFileSync(join(d, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}/${to}"><meta http-equiv="refresh" content="0; url=../${to}"></head><body><p><a href="../${to}">This page has moved / หน้านี้ย้ายแล้ว</a></p></body></html>\n`); }
@@ -125,4 +99,4 @@ for (const p of ["orbit.png", "approvals.png"]) copyFileSync(join(here, "../art"
 // Browsers keep scripts and styles for hours. An address that changes with the contents stops a new page from running an old script.
 const mark = (f) => createHash("sha256").update(readFileSync(join(here, f), "utf8").replaceAll("\r", "")).digest("hex").slice(0, 8), stamp = (f, find) => { const at = join(here, f), old = readFileSync(at, "utf8"), now = old.replace(find, (_, before, name) => `${before}${name}?v=${mark(name)}"`); if (now !== old) writeFileSync(at, now); };
 stamp("main.js", /(from "\.\/)(apps\.js)(?:\?v=\w+)?"/g);
-for (const f of readdirSync(here, { recursive: true }).map(String).filter((x) => x.endsWith(".html"))) stamp(f, /((?:href|src)="(?:\.\.\/|\/)?)(style\.css|lang\.js|main\.js)(?:\?v=\w+)?"/g);
+for (const f of readdirSync(here, { recursive: true }).map(String).filter((x) => x.endsWith(".html"))) stamp(f, /((?:href|src)="(?:\.\.\/|\/)?)(style\.css|school\.css|lang\.js|main\.js)(?:\?v=\w+)?"/g);

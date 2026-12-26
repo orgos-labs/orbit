@@ -258,20 +258,3 @@ export const PRODUCTS = {
     screen: bars(["Sales by month", "ยอดขายรายเดือน"], [["September", "กันยายน"], 48], [["October", "ตุลาคม"], 61], [["November", "พฤศจิกายน"], 74], [["December", "ธันวาคม"], 88]),
   },
 };
-
-/** Made by us, but not an Orbit app. Nothing connects the two, and the page must never suggest it. */
-export const SEPARATE = {
-  school: {
-    head: ["A school website and its management system in one", "เว็บไซต์โรงเรียนและระบบบริหารในที่เดียว"],
-    intro: ["Pages for visitors, and students, classes, admissions and scores behind them. Each school runs it on its own server.", "หน้าเว็บสำหรับผู้เยี่ยมชม พร้อมระบบนักเรียน ห้องเรียน การรับสมัคร และคะแนน แต่ละโรงเรียนใช้งานบนเซิร์ฟเวอร์ของตัวเอง"],
-    features: [
-      F("Classes and timetables", "ห้องเรียนและตารางสอน", "Students, staff, timetables, attendance and a calendar.", "นักเรียน บุคลากร ตารางสอน การเช็กชื่อ และปฏิทิน"),
-      F("Online admissions", "รับสมัครออนไลน์", "Study plans with your own prices, pre-tests and bills with a payment QR code.", "แผนการเรียนที่กำหนดราคาเอง การสอบก่อนเข้า และบิลพร้อม QR ชำระเงิน"),
-      F("Scores to SGS", "ส่งคะแนนเข้า SGS", "Type or paste from Excel, then a Chrome extension fills in SGS.", "พิมพ์หรือวางจาก Excel แล้วส่วนขยาย Chrome กรอกลง SGS ให้"),
-      F("Pages you arrange", "จัดหน้าเว็บเอง", "Drag, drop and resize widgets on the home page.", "ลาก วาง และปรับขนาดวิดเจ็ตบนหน้าแรก"),
-      F("Your school's look", "รูปแบบของโรงเรียน", "Your own name, logo, colours and fonts.", "ชื่อ โลโก้ สี และฟอนต์ของโรงเรียน"),
-      F("Safe updates", "อัปเดตอย่างปลอดภัย", "Nothing installs until an administrator approves, and a backup is tested first.", "ติดตั้งเมื่อผู้ดูแลอนุมัติเท่านั้น และทดสอบข้อมูลสำรองก่อนเสมอ"),
-    ],
-    screen: rows(["Today", "วันนี้"], [["Class 4/1", "ป.4/1"], ["Attendance", "เช็กชื่อ"], "32/33", "green"], [["Class 4/2", "ป.4/2"], ["Attendance", "เช็กชื่อ"], ["Waiting", "รอเช็ก"], "amber"], [["Science test", "สอบวิทยาศาสตร์"], ["Class 5/1", "ป.5/1"], ["Scored", "ให้คะแนนแล้ว"], "blue"]),
-  },
-};

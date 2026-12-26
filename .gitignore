@@ -6,6 +6,7 @@
 !/README.md
 !/art/
 !/site/
+!/docs/
 # Never, wherever it is.
 *.ts
 *.tsx
