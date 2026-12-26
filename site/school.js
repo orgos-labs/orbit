@@ -16,7 +16,7 @@ export const DAYS = [
     f("A new term", "ขึ้นภาคเรียนใหม่", "Copies classes and moves students up. Old terms stay.", "คัดลอกห้องและเลื่อนชั้นให้ ข้อมูลภาคเรียนเก่ายังอยู่") ] },
   { id: "family", letter: ["Tue", "อ"], colour: "#f08bb4", title: ["Families and care", "ผู้ปกครองและการดูแล"], who: ["For parents, students, class teachers and counsellors", "สำหรับผู้ปกครอง นักเรียน ครูประจำชั้น และครูแนะแนว"], shots: [["child", ["What a parent sees", "หน้าที่ผู้ปกครองเห็น"], true], ["clubs", ["A student chooses a club", "นักเรียนเลือกชุมนุม"], true]], features: [
     f("Parent accounts", "บัญชีผู้ปกครอง", "A printed slip with a one-time code. Each parent sees only their own children.", "ใบรหัสใช้ครั้งเดียวจากโรงเรียน เห็นเฉพาะลูกของตน"),
-    f("Student accounts", "บัญชีนักเรียน", "Printed for a whole class. The first password must be changed.", "พิมพ์ใบบัญชีทั้งห้อง และต้องเปลี่ยนรหัสผ่านครั้งแรก"),
+    f("Student accounts", "บัญชีนักเรียน", "Their own timetable, attendance, clubs and fees. Slips are printed for a whole class.", "เห็นตารางเรียน การมาเรียน ชุมนุม และค่าเทอมของตนเอง พิมพ์ใบบัญชีได้ทั้งห้อง"),
     f("Attendance for parents", "ดูการมาเรียน", "Every day this term, with an alert when a child is absent or late.", "ทุกวันของภาคเรียนนี้ พร้อมแจ้งเตือนเมื่อขาดหรือสาย"),
     f("Leave for a child", "ใบลานักเรียน", "Sent with a photo of the medical certificate. Approval marks the attendance.", "ส่งพร้อมรูปใบรับรองแพทย์ เมื่ออนุมัติแล้วลงเช็กชื่อให้เอง"),
     f("Documents from the school", "ขอเอกสารโรงเรียน", "Ask online, and see when it is ready to collect.", "ขอออนไลน์ และรู้ว่ามารับได้วันไหน"),

@@ -13,10 +13,11 @@ A printed slip with a one-time code. Each parent sees only their own children.
 
 ## Student accounts
 
-Printed for a whole class. The first password must be changed.
+Their own timetable, attendance, clubs and fees. Slips are printed for a whole class.
 
 1. In a class, open **Student accounts** and choose **Make account slips**.
-2. For a forgotten password, open the student and choose **Make a new password**.
+2. A student opens **My attendance** and **My fees** from their own menu.
+3. For a forgotten password, open the student and choose **Make a new password**.
 
 ## Attendance for parents
 

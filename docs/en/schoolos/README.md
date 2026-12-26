@@ -33,7 +33,7 @@ For parents, students, class teachers and counsellors
 | Feature | What it does |
 |---|---|
 | Parent accounts | A printed slip with a one-time code. Each parent sees only their own children. |
-| Student accounts | Printed for a whole class. The first password must be changed. |
+| Student accounts | Their own timetable, attendance, clubs and fees. Slips are printed for a whole class. |
 | Attendance for parents | Every day this term, with an alert when a child is absent or late. |
 | Leave for a child | Sent with a photo of the medical certificate. Approval marks the attendance. |
 | Documents from the school | Ask online, and see when it is ready to collect. |
