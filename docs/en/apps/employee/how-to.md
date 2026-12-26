@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use EmployeeOS
+# How to use Employee Orbit
 
 ## Employee profiles <a href="#f1" id="f1"></a>
 

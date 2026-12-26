@@ -2,7 +2,7 @@
 description: "Bill customers and keep the books"
 ---
 
-# InvoiceOS
+# Invoice Orbit
 
 Quotations, invoices, payments, Thai tax and accounting for freelancers and companies.
 
@@ -21,13 +21,13 @@ Quotations, invoices, payments, Thai tax and accounting for freelancers and comp
 
 ## With other apps
 
-InvoiceOS works on its own. Next to these it does a little more.
+Invoice Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [ProcurementOS](../procurement/README.md) | Approved purchase orders arrive ready to bill. |
-| [InventoryOS](../inventory/README.md) | Sales update stock in every warehouse. |
-| [WorkflowOS](../workflow/README.md) | Turn an overdue invoice into a follow-up task. |
+| [Procurement Orbit](../procurement/README.md) | Approved purchase orders arrive ready to bill. |
+| [Inventory Orbit](../inventory/README.md) | Sales update stock in every warehouse. |
+| [Workflow Orbit](../workflow/README.md) | Turn an overdue invoice into a follow-up task. |
 
 ## Start using it
 

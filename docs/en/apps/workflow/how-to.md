@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use WorkflowOS
+# How to use Workflow Orbit
 
 ## Issues of every size <a href="#f1" id="f1"></a>
 

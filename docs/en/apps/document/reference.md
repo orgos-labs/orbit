@@ -2,7 +2,7 @@
 description: "Menus, roles, records and statuses."
 ---
 
-# DocumentOS reference
+# Document Orbit reference
 
 Made from the app itself, so it matches what you see. \* means it must be filled in.
 

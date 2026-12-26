@@ -8,7 +8,7 @@ description: "For the administrator"
 
 It installs what is missing and asks nothing.
 
-1. On the server, run the command shown on the SchoolOS page.
+1. On the server, run the command shown on the School Orbit page.
 2. Open the link it shows, name the school and create the first administrator.
 
 ## Updates you approve

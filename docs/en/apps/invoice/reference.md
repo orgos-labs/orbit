@@ -2,7 +2,7 @@
 description: "What each page is for."
 ---
 
-# Every page in InvoiceOS
+# Every page in Invoice Orbit
 
 What you see depends on your role. Pages used less often are under **More tools**.
 

@@ -2,7 +2,7 @@
 description: "Menus, roles, records and statuses."
 ---
 
-# KnowledgeOS reference
+# Knowledge Orbit reference
 
 Made from the app itself, so it matches what you see. \* means it must be filled in.
 

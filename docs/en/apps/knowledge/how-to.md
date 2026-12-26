@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use KnowledgeOS
+# How to use Knowledge Orbit
 
 ## Spaces and pages <a href="#f1" id="f1"></a>
 

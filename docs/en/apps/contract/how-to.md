@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use ContractOS
+# How to use Contract Orbit
 
 ## Contract register <a href="#f1" id="f1"></a>
 

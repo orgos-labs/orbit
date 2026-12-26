@@ -64,14 +64,14 @@ const html = (a) => {
 </html>
 `;
 };
-// SchoolOS has its first release when its signed list is here. The short address only fetches SchoolOS's own installer.
+// School Orbit has its first release when its signed list is here. The short address only fetches School Orbit's own installer.
 const SCHOOL_OUT = existsSync(join(here, SCHOOL.id, "api/v1/feed")), SCHOOL_GET = `curl -fsSL ${SITE}/school/install.sh | sudo sh`, SCHOOL_SH = `#!/bin/sh
-# Installs SchoolOS on a Linux server:  ${SCHOOL_GET}
-# The installer itself comes with each release of SchoolOS. Options go after "sh -s --", for example: sudo sh -s -- --dir /srv/school
+# Installs School Orbit on a Linux server:  ${SCHOOL_GET}
+# The installer itself comes with each release of School Orbit. Options go after "sh -s --", for example: sudo sh -s -- --dir /srv/school
 set -eu
 main() {
   f=$(mktemp); trap 'rm -f "$f"' EXIT
-  curl -fsSL https://github.com/orgos-labs/schoolOS/releases/latest/download/get.sh -o "$f" || { echo "ERROR: The installer could not be downloaded. Check the internet connection and try again." >&2; exit 1; }
+  curl -fsSL https://github.com/orgos-labs/schoolOrbit/releases/latest/download/get.sh -o "$f" || { echo "ERROR: The installer could not be downloaded. Check the internet connection and try again." >&2; exit 1; }
   sh "$f" "$@"
 }
 main "$@"

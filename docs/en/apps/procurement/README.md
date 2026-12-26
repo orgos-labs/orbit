@@ -2,7 +2,7 @@
 description: "Buy what you need, with a clear trail"
 ---
 
-# ProcurementOS
+# Procurement Orbit
 
 From a request to an order to goods received, with every decision recorded.
 
@@ -22,16 +22,16 @@ From a request to an order to goods received, with every decision recorded.
 
 ## With other apps
 
-ProcurementOS works on its own. Next to these it does a little more.
+Procurement Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [BudgetOS](../budget/README.md) | Checks each request against the budget. |
-| [ContractOS](../contract/README.md) | Shows the supplier's contract when you order. |
-| [InvoiceOS](../invoice/README.md) | Approved orders arrive ready to bill. |
+| [Budget Orbit](../budget/README.md) | Checks each request against the budget. |
+| [Contract Orbit](../contract/README.md) | Shows the supplier's contract when you order. |
+| [Invoice Orbit](../invoice/README.md) | Approved orders arrive ready to bill. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open ProcurementOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Procurement Orbit. An empty list offers **Fill with examples**, so you can try it first.

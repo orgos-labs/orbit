@@ -2,7 +2,7 @@
 description: "Know what you have and where it is"
 ---
 
-# InventoryOS
+# Inventory Orbit
 
 Stock in every warehouse, updated with each movement.
 
@@ -19,16 +19,16 @@ Stock in every warehouse, updated with each movement.
 
 ## With other apps
 
-InventoryOS works on its own. Next to these it does a little more.
+Inventory Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [ProcurementOS](../procurement/README.md) | Goods received go straight into stock. |
-| [InvoiceOS](../invoice/README.md) | Sales take items out. |
-| [MaintenanceOS](../maintenance/README.md) | Repairs use spare parts from stock. |
+| [Procurement Orbit](../procurement/README.md) | Goods received go straight into stock. |
+| [Invoice Orbit](../invoice/README.md) | Sales take items out. |
+| [Maintenance Orbit](../maintenance/README.md) | Repairs use spare parts from stock. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open InventoryOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Inventory Orbit. An empty list offers **Fill with examples**, so you can try it first.

@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ ProcurementOS
+# วิธีใช้ Procurement Orbit
 
 ## คำขอซื้อ <a href="#f1" id="f1"></a>
 

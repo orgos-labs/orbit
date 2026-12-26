@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ InventoryOS
+# วิธีใช้ Inventory Orbit
 
 ## สินค้าและหน่วยนับ <a href="#f1" id="f1"></a>
 

@@ -2,7 +2,7 @@
 description: "Menus, roles, records and statuses."
 ---
 
-# MaintenanceOS reference
+# Maintenance Orbit reference
 
 Made from the app itself, so it matches what you see. \* means it must be filled in.
 
@@ -57,7 +57,7 @@ Added by: Technician.
 | Code | Text |  |
 | Where it is | Text |  |
 | Meter (hours, km, …) | Number |  |
-| In AssetOS | Link to any app |  |
+| In Asset Orbit | Link to any app |  |
 | Notes | Long text |  |
 
 ### Checklists

@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ RecruitmentOS
+# วิธีใช้ Recruitment Orbit
 
 ## หน้าประกาศงาน <a href="#f1" id="f1"></a>
 

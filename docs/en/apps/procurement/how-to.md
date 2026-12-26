@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use ProcurementOS
+# How to use Procurement Orbit
 
 ## Purchase requests <a href="#f1" id="f1"></a>
 

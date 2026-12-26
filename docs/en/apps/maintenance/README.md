@@ -2,7 +2,7 @@
 description: "Fix things before they break"
 ---
 
-# MaintenanceOS
+# Maintenance Orbit
 
 Repairs, regular checks and work orders for equipment and buildings.
 
@@ -19,16 +19,16 @@ Repairs, regular checks and work orders for equipment and buildings.
 
 ## With other apps
 
-MaintenanceOS works on its own. Next to these it does a little more.
+Maintenance Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [AssetOS](../asset/README.md) | Links work to the asset register. |
-| [InventoryOS](../inventory/README.md) | Takes parts from stock. |
-| [ComplianceOS](../compliance/README.md) | Turns a failed safety check into a repair. |
+| [Asset Orbit](../asset/README.md) | Links work to the asset register. |
+| [Inventory Orbit](../inventory/README.md) | Takes parts from stock. |
+| [Compliance Orbit](../compliance/README.md) | Turns a failed safety check into a repair. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open MaintenanceOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Maintenance Orbit. An empty list offers **Fill with examples**, so you can try it first.

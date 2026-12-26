@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ BudgetOS
+# วิธีใช้ Budget Orbit
 
 ## งบประมาณรายปี <a href="#f1" id="f1"></a>
 

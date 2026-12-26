@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use AttendanceOS
+# How to use Attendance Orbit
 
 ## Clock in and out <a href="#f1" id="f1"></a>
 

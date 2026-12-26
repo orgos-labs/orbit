@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ KnowledgeOS
+# วิธีใช้ Knowledge Orbit
 
 ## พื้นที่และหน้า <a href="#f1" id="f1"></a>
 

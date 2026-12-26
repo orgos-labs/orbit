@@ -2,7 +2,7 @@
 description: "Know who is working, and when"
 ---
 
-# AttendanceOS
+# Attendance Orbit
 
 Attendance, leave and shifts in one calendar, ready for payroll.
 
@@ -22,16 +22,16 @@ Attendance, leave and shifts in one calendar, ready for payroll.
 
 ## With other apps
 
-AttendanceOS works on its own. Next to these it does a little more.
+Attendance Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [EmployeeOS](../employee/README.md) | Knows each person's manager and start date. |
-| [InvoiceOS](../invoice/README.md) | Sends approved hours to payroll. |
-| [WorkflowOS](../workflow/README.md) | Shows who is away when planning work. |
+| [Employee Orbit](../employee/README.md) | Knows each person's manager and start date. |
+| [Invoice Orbit](../invoice/README.md) | Sends approved hours to payroll. |
+| [Workflow Orbit](../workflow/README.md) | Shows who is away when planning work. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open AttendanceOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Attendance Orbit. An empty list offers **Fill with examples**, so you can try it first.

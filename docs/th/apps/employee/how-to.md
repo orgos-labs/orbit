@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ EmployeeOS
+# วิธีใช้ Employee Orbit
 
 ## ประวัติพนักงาน <a href="#f1" id="f1"></a>
 

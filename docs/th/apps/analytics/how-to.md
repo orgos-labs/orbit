@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ AnalyticsOS
+# วิธีใช้ Analytics Orbit
 
 ## แดชบอร์ด <a href="#f1" id="f1"></a>
 

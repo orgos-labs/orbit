@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ ContractOS
+# วิธีใช้ Contract Orbit
 
 ## ทะเบียนสัญญา <a href="#f1" id="f1"></a>
 

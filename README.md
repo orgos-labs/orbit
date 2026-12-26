@@ -24,7 +24,7 @@
   หน้าต่างเดียวและเข้าสู่ระบบครั้งเดียว สำหรับแอปธุรกิจที่องค์กรของคุณต้องใช้
 </p>
 
-![The approvals inbox: requests from InvoiceOS and WorkflowOS wait in one place](art/approvals.png)
+![The approvals inbox: requests from Invoice Orbit and Workflow Orbit wait in one place](art/approvals.png)
 
 Orbit runs on a server of your own, and people open it in a browser. Turn on the apps you need, one or all fifteen. Each works fully without the others.
 
@@ -32,29 +32,29 @@ Orbit runs on a server of your own, and people open it in a browser. Turn on the
 
 <table>
   <tr>
-    <td width="33%"><a href="https://orbit.mawin.dev/invoice/"><img src="art/invoice.png" alt="InvoiceOS"></a><br><b>InvoiceOS</b><br>Quotations, invoices, payments, tax and books</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/budget/"><img src="art/budget.png" alt="BudgetOS"></a><br><b>BudgetOS</b><br>Budgets and spending checks</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/procurement/"><img src="art/procurement.png" alt="ProcurementOS"></a><br><b>ProcurementOS</b><br>Purchase requests, orders and suppliers</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/invoice/"><img src="art/invoice.png" alt="Invoice Orbit"></a><br><b>Invoice Orbit</b><br>Quotations, invoices, payments, tax and books</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/budget/"><img src="art/budget.png" alt="Budget Orbit"></a><br><b>Budget Orbit</b><br>Budgets and spending checks</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/procurement/"><img src="art/procurement.png" alt="Procurement Orbit"></a><br><b>Procurement Orbit</b><br>Purchase requests, orders and suppliers</td>
   </tr>
   <tr>
-    <td width="33%"><a href="https://orbit.mawin.dev/contract/"><img src="art/contract.png" alt="ContractOS"></a><br><b>ContractOS</b><br>Contracts, promises and renewal dates</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/workflow/"><img src="art/workflow.png" alt="WorkflowOS"></a><br><b>WorkflowOS</b><br>Issues, boards, sprints and your own workflows</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/knowledge/"><img src="art/knowledge.png" alt="KnowledgeOS"></a><br><b>KnowledgeOS</b><br>Shared pages, guides and meeting notes</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/contract/"><img src="art/contract.png" alt="Contract Orbit"></a><br><b>Contract Orbit</b><br>Contracts, promises and renewal dates</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/workflow/"><img src="art/workflow.png" alt="Workflow Orbit"></a><br><b>Workflow Orbit</b><br>Issues, boards, sprints and your own workflows</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/knowledge/"><img src="art/knowledge.png" alt="Knowledge Orbit"></a><br><b>Knowledge Orbit</b><br>Shared pages, guides and meeting notes</td>
   </tr>
   <tr>
-    <td width="33%"><a href="https://orbit.mawin.dev/document/"><img src="art/document.png" alt="DocumentOS"></a><br><b>DocumentOS</b><br>Official documents and policies</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/employee/"><img src="art/employee.png" alt="EmployeeOS"></a><br><b>EmployeeOS</b><br>Staff records, joining and training</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/attendance/"><img src="art/attendance.png" alt="AttendanceOS"></a><br><b>AttendanceOS</b><br>Attendance, leave and shifts</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/document/"><img src="art/document.png" alt="Document Orbit"></a><br><b>Document Orbit</b><br>Official documents and policies</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/employee/"><img src="art/employee.png" alt="Employee Orbit"></a><br><b>Employee Orbit</b><br>Staff records, joining and training</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/attendance/"><img src="art/attendance.png" alt="Attendance Orbit"></a><br><b>Attendance Orbit</b><br>Attendance, leave and shifts</td>
   </tr>
   <tr>
-    <td width="33%"><a href="https://orbit.mawin.dev/recruitment/"><img src="art/recruitment.png" alt="RecruitmentOS"></a><br><b>RecruitmentOS</b><br>Open jobs, candidates and offers</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/inventory/"><img src="art/inventory.png" alt="InventoryOS"></a><br><b>InventoryOS</b><br>Stock, warehouses and counting</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/asset/"><img src="art/asset.png" alt="AssetOS"></a><br><b>AssetOS</b><br>Equipment, vehicles and places</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/recruitment/"><img src="art/recruitment.png" alt="Recruitment Orbit"></a><br><b>Recruitment Orbit</b><br>Open jobs, candidates and offers</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/inventory/"><img src="art/inventory.png" alt="Inventory Orbit"></a><br><b>Inventory Orbit</b><br>Stock, warehouses and counting</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/asset/"><img src="art/asset.png" alt="Asset Orbit"></a><br><b>Asset Orbit</b><br>Equipment, vehicles and places</td>
   </tr>
   <tr>
-    <td width="33%"><a href="https://orbit.mawin.dev/maintenance/"><img src="art/maintenance.png" alt="MaintenanceOS"></a><br><b>MaintenanceOS</b><br>Repairs, regular checks and work orders</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/compliance/"><img src="art/compliance.png" alt="ComplianceOS"></a><br><b>ComplianceOS</b><br>Incidents, audits, risks and fixes</td>
-    <td width="33%"><a href="https://orbit.mawin.dev/analytics/"><img src="art/analytics.png" alt="AnalyticsOS"></a><br><b>AnalyticsOS</b><br>Reports, dashboards and KPIs</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/maintenance/"><img src="art/maintenance.png" alt="Maintenance Orbit"></a><br><b>Maintenance Orbit</b><br>Repairs, regular checks and work orders</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/compliance/"><img src="art/compliance.png" alt="Compliance Orbit"></a><br><b>Compliance Orbit</b><br>Incidents, audits, risks and fixes</td>
+    <td width="33%"><a href="https://orbit.mawin.dev/analytics/"><img src="art/analytics.png" alt="Analytics Orbit"></a><br><b>Analytics Orbit</b><br>Reports, dashboards and KPIs</td>
   </tr>
 </table>
 

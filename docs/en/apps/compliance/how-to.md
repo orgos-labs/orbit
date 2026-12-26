@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use ComplianceOS
+# How to use Compliance Orbit
 
 ## Incident reports <a href="#f1" id="f1"></a>
 

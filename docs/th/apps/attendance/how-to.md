@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ AttendanceOS
+# วิธีใช้ Attendance Orbit
 
 ## ลงเวลาเข้าออก <a href="#f1" id="f1"></a>
 

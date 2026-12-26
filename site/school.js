@@ -1,8 +1,8 @@
-// Everything SchoolOS does, for its page. Each line: name in English and Thai, then what it does in English and Thai.
+// Everything School Orbit does, for its page. Each line: name in English and Thai, then what it does in English and Thai.
 // The six groups are the columns of the timetable at the top, in the traditional Thai colour of each day.
 const f = (en, th, den, dth) => ({ name: [en, th], text: [den, dth] });
 export const HEAD = ["One website that runs the whole school", "เว็บไซต์เดียว ดูแลได้ทั้งโรงเรียน"];
-export const INTRO = ["Classes, scores, parents, office papers, admissions and the public website, in Thai and English. It runs on the school's own server, and nobody else has a copy of the data.", "ห้องเรียน คะแนน ผู้ปกครอง งานสารบรรณ รับสมัคร และหน้าเว็บโรงเรียน ใช้ได้ทั้งภาษาไทยและอังกฤษ ทำงานบนเซิร์ฟเวอร์ของโรงเรียนเอง ไม่มีใครอื่นมีสำเนาข้อมูล"];
+export const INTRO = ["Classes, scores, parents, office papers, admissions and the public website, in Thai and English. It runs on the school's own server, and nobody else has a copy of the data. It is installed on its own and does not need Orbit.", "ห้องเรียน คะแนน ผู้ปกครอง งานสารบรรณ รับสมัคร และหน้าเว็บโรงเรียน ใช้ได้ทั้งภาษาไทยและอังกฤษ ทำงานบนเซิร์ฟเวอร์ของโรงเรียนเอง ไม่มีใครอื่นมีสำเนาข้อมูล ติดตั้งแยก ไม่ต้องมี Orbit"];
 export const DAYS = [
   { id: "class", letter: ["Mon", "จ"], colour: "#f7c600", title: ["Teaching", "งานสอน"], who: ["For class and subject teachers", "สำหรับครูประจำชั้นและครูผู้สอน"], shots: [["scores", ["Scores, typed or pasted from Excel", "ตารางคะแนน พิมพ์เองหรือวางจาก Excel"]], ["attendance", ["Attendance on a phone", "เช็กชื่อบนโทรศัพท์"], true]], features: [
     f("Attendance", "เช็กชื่อ", "For the whole day, morning assembly or one lesson. Mark everyone present, then change only those who are not.", "ทั้งวัน ตอนเข้าแถว หรือรายคาบ กดให้มาครบก่อน แล้วแก้เฉพาะคนที่ไม่มา"),

@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ DocumentOS
+# วิธีใช้ Document Orbit
 
 ## เลขที่เอกสาร <a href="#f1" id="f1"></a>
 

@@ -26,7 +26,7 @@ A Chrome extension fills in the SGS page. The teacher checks it and saves.
 
 1. Open **Send scores to SGS**, choose **Download extension** and add it to Chrome once.
 2. Choose **Get a code** and enter it in the extension.
-3. In SGS, open the score page, press the SchoolOS button, check the list and start. Save in SGS yourself.
+3. In SGS, open the score page, press the School Orbit button, check the list and start. Save in SGS yourself.
 
 ## Classes and timetables
 

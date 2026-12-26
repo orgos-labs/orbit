@@ -2,7 +2,7 @@
 description: "Control the documents that matter"
 ---
 
-# DocumentOS
+# Document Orbit
 
 Official files with numbers, versions, approvals and a clear end date.
 
@@ -22,16 +22,16 @@ Official files with numbers, versions, approvals and a clear end date.
 
 ## With other apps
 
-DocumentOS works on its own. Next to these it does a little more.
+Document Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [KnowledgeOS](../knowledge/README.md) | Links guides to the official document. |
-| [EmployeeOS](../employee/README.md) | Asks new staff to read what applies to them. |
-| [ComplianceOS](../compliance/README.md) | Links the procedure behind a duty or a fix. |
+| [Knowledge Orbit](../knowledge/README.md) | Links guides to the official document. |
+| [Employee Orbit](../employee/README.md) | Asks new staff to read what applies to them. |
+| [Compliance Orbit](../compliance/README.md) | Links the procedure behind a duty or a fix. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open DocumentOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Document Orbit. An empty list offers **Fill with examples**, so you can try it first.

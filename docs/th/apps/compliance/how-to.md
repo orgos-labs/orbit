@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ ComplianceOS
+# วิธีใช้ Compliance Orbit
 
 ## แจ้งเหตุ <a href="#f1" id="f1"></a>
 

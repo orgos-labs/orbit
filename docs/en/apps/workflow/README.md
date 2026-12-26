@@ -2,7 +2,7 @@
 description: "Plan, track and finish work as a team"
 ---
 
-# WorkflowOS
+# Workflow Orbit
 
 Issues, boards and sprints, with workflows you design yourself.
 
@@ -29,16 +29,16 @@ Issues, boards and sprints, with workflows you design yourself.
 
 ## With other apps
 
-WorkflowOS works on its own. Next to these it does a little more.
+Workflow Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [InvoiceOS](../invoice/README.md) | Opens an issue when an invoice is late or paid. |
-| [KnowledgeOS](../knowledge/README.md) | Shows the pages written about an issue. |
-| [ComplianceOS](../compliance/README.md) | Tracks the work behind each fix. |
+| [Invoice Orbit](../invoice/README.md) | Opens an issue when an invoice is late or paid. |
+| [Knowledge Orbit](../knowledge/README.md) | Shows the pages written about an issue. |
+| [Compliance Orbit](../compliance/README.md) | Tracks the work behind each fix. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open WorkflowOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Workflow Orbit. An empty list offers **Fill with examples**, so you can try it first.

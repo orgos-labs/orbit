@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use BudgetOS
+# How to use Budget Orbit
 
 ## Yearly budgets <a href="#f1" id="f1"></a>
 

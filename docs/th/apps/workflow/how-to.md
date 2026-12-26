@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ WorkflowOS
+# วิธีใช้ Workflow Orbit
 
 ## งานทุกขนาด <a href="#f1" id="f1"></a>
 

@@ -2,7 +2,7 @@
 description: "Hire the right person, fairly"
 ---
 
-# RecruitmentOS
+# Recruitment Orbit
 
 From an open job to a signed offer, with every candidate treated the same way.
 
@@ -19,16 +19,16 @@ From an open job to a signed offer, with every candidate treated the same way.
 
 ## With other apps
 
-RecruitmentOS works on its own. Next to these it does a little more.
+Recruitment Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [EmployeeOS](../employee/README.md) | A hired candidate becomes a staff record. |
-| [DocumentOS](../document/README.md) | Uses your official offer and contract forms. |
-| [WorkflowOS](../workflow/README.md) | Creates the tasks for a first day. |
+| [Employee Orbit](../employee/README.md) | A hired candidate becomes a staff record. |
+| [Document Orbit](../document/README.md) | Uses your official offer and contract forms. |
+| [Workflow Orbit](../workflow/README.md) | Creates the tasks for a first day. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open RecruitmentOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Recruitment Orbit. An empty list offers **Fill with examples**, so you can try it first.

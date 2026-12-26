@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use DocumentOS
+# How to use Document Orbit
 
 ## Document numbers <a href="#f1" id="f1"></a>
 

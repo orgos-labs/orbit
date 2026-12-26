@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use MaintenanceOS
+# How to use Maintenance Orbit
 
 ## Report a problem <a href="#f1" id="f1"></a>
 
@@ -35,7 +35,7 @@ Use the same steps every time.
 
 Record parts, hours and outside costs.
 
-1. On the work order, add lines under **Parts, hours and costs**. **Take from stock** uses InventoryOS when it is installed.
+1. On the work order, add lines under **Parts, hours and costs**. **Take from stock** uses Inventory Orbit when it is installed.
 
 ## Downtime <a href="#f6" id="f6"></a>
 

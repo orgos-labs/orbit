@@ -2,7 +2,7 @@
 description: "Staff records that stay private and right"
 ---
 
-# EmployeeOS
+# Employee Orbit
 
 Who works here, in which team, and since when.
 
@@ -22,16 +22,16 @@ Who works here, in which team, and since when.
 
 ## With other apps
 
-EmployeeOS works on its own. Next to these it does a little more.
+Employee Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [AttendanceOS](../attendance/README.md) | Shares teams and managers for leave and shifts. |
-| [AssetOS](../asset/README.md) | Shows equipment each person holds. |
-| [RecruitmentOS](../recruitment/README.md) | Turns a hired candidate into a staff record. |
+| [Attendance Orbit](../attendance/README.md) | Shares teams and managers for leave and shifts. |
+| [Asset Orbit](../asset/README.md) | Shows equipment each person holds. |
+| [Recruitment Orbit](../recruitment/README.md) | Turns a hired candidate into a staff record. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open EmployeeOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Employee Orbit. An empty list offers **Fill with examples**, so you can try it first.

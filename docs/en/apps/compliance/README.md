@@ -2,7 +2,7 @@
 description: "Find problems, fix them and prove it"
 ---
 
-# ComplianceOS
+# Compliance Orbit
 
 Incidents, audits, quality checks and risks lead to one list of fixes.
 
@@ -22,16 +22,16 @@ Incidents, audits, quality checks and risks lead to one list of fixes.
 
 ## With other apps
 
-ComplianceOS works on its own. Next to these it does a little more.
+Compliance Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [WorkflowOS](../workflow/README.md) | Tracks the work behind each fix. |
-| [DocumentOS](../document/README.md) | Links the procedure that changed. |
-| [MaintenanceOS](../maintenance/README.md) | Sends broken equipment for repair. |
+| [Workflow Orbit](../workflow/README.md) | Tracks the work behind each fix. |
+| [Document Orbit](../document/README.md) | Links the procedure that changed. |
+| [Maintenance Orbit](../maintenance/README.md) | Sends broken equipment for repair. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open ComplianceOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Compliance Orbit. An empty list offers **Fill with examples**, so you can try it first.

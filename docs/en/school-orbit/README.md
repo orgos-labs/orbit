@@ -1,12 +1,12 @@
 ---
-description: "Classes, scores, parents, office papers, admissions and the public website, in Thai and English. It runs on the school's own server, and nobody else has a copy of the data."
+description: "Classes, scores, parents, office papers, admissions and the public website, in Thai and English. It runs on the school's own server, and nobody else has a copy of the data. It is installed on its own and does not need Orbit."
 ---
 
-# SchoolOS
+# School Orbit
 
-Classes, scores, parents, office papers, admissions and the public website, in Thai and English. It runs on the school's own server, and nobody else has a copy of the data.
+Classes, scores, parents, office papers, admissions and the public website, in Thai and English. It runs on the school's own server, and nobody else has a copy of the data. It is installed on its own and does not need Orbit.
 
-SchoolOS is a product of its own. It is not part of Orbit and does not need it.
+School Orbit is a product of its own. It is not part of Orbit and does not need it.
 
 ## All 64 features
 

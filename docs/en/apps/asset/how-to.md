@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use AssetOS
+# How to use Asset Orbit
 
 ## Asset register <a href="#f1" id="f1"></a>
 

@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use InventoryOS
+# How to use Inventory Orbit
 
 ## Items and units <a href="#f1" id="f1"></a>
 

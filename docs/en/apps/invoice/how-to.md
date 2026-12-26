@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use InvoiceOS
+# How to use Invoice Orbit
 
 ## Quotation to receipt <a href="#f1" id="f1"></a>
 

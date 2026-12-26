@@ -2,7 +2,7 @@
 description: "Menus, roles, records and statuses."
 ---
 
-# AttendanceOS reference
+# Attendance Orbit reference
 
 Made from the app itself, so it matches what you see. \* means it must be filled in.
 
@@ -61,7 +61,7 @@ See and change the time in Orbit, under **Scheduled jobs**.
 
 | Task |
 |---|
-| Read people from EmployeeOS |
+| Read people from Employee Orbit |
 
 ## Records
 

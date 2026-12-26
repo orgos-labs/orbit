@@ -2,7 +2,7 @@
 description: "Every laptop, van and key accounted for"
 ---
 
-# AssetOS
+# Asset Orbit
 
 What you own, who has it and what it is worth now.
 
@@ -22,16 +22,16 @@ What you own, who has it and what it is worth now.
 
 ## With other apps
 
-AssetOS works on its own. Next to these it does a little more.
+Asset Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [EmployeeOS](../employee/README.md) | Lists equipment to collect when someone leaves. |
-| [MaintenanceOS](../maintenance/README.md) | Shows each asset's repair history. |
-| [InventoryOS](../inventory/README.md) | Keeps assets apart from stock for sale. |
+| [Employee Orbit](../employee/README.md) | Lists equipment to collect when someone leaves. |
+| [Maintenance Orbit](../maintenance/README.md) | Shows each asset's repair history. |
+| [Inventory Orbit](../inventory/README.md) | Keeps assets apart from stock for sale. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open AssetOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Asset Orbit. An empty list offers **Fill with examples**, so you can try it first.

@@ -2,7 +2,7 @@
 description: "Menus, roles, records and statuses."
 ---
 
-# ComplianceOS reference
+# Compliance Orbit reference
 
 Made from the app itself, so it matches what you see. \* means it must be filled in.
 
@@ -186,7 +186,7 @@ Numbered `FX-…`. Added by: Reports incidents.
 | Risk | Record in this app |  |
 | Duty | Record in this app |  |
 
-Filled in by the app: What was done, Done on, Check again on, How we know it worked, In WorkflowOS, Procedure that changed.
+Filled in by the app: What was done, Done on, Check again on, How we know it worked, In Workflow Orbit, Procedure that changed.
 
 Statuses: To do → Done, to be proved → It worked → Dropped
 

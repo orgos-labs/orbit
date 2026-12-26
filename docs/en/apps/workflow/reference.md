@@ -2,7 +2,7 @@
 description: "Menus, roles, records and statuses."
 ---
 
-# WorkflowOS reference
+# Workflow Orbit reference
 
 Made from the app itself, so it matches what you see. \* means it must be filled in.
 

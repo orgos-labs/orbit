@@ -1,4 +1,4 @@
-import { APPS, FAMILIES, PICK } from "./apps.js?v=d2e2abd4";
+import { APPS, FAMILIES, PICK } from "./apps.js?v=6ef4cfe7";
 
 const $ = (s) => document.querySelector(s), root = document.documentElement;
 const two = ([en, th]) => `<span lang="en">${en}</span><span lang="th">${th}</span>`;

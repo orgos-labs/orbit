@@ -2,7 +2,7 @@
 description: "ทุกความสามารถ ทีละขั้น"
 ---
 
-# วิธีใช้ InvoiceOS
+# วิธีใช้ Invoice Orbit
 
 ## จากใบเสนอราคาถึงใบเสร็จ <a href="#f1" id="f1"></a>
 

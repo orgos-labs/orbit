@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use AnalyticsOS
+# How to use Analytics Orbit
 
 ## Dashboards <a href="#f1" id="f1"></a>
 

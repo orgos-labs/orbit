@@ -2,7 +2,7 @@
 description: "Never miss a contract date again"
 ---
 
-# ContractOS
+# Contract Orbit
 
 Contracts, their dates and what each side promised, all in one place.
 
@@ -19,16 +19,16 @@ Contracts, their dates and what each side promised, all in one place.
 
 ## With other apps
 
-ContractOS works on its own. Next to these it does a little more.
+Contract Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [ProcurementOS](../procurement/README.md) | Links contracts to suppliers and orders. |
-| [InvoiceOS](../invoice/README.md) | Shows the invoices under a contract. |
-| [KnowledgeOS](../knowledge/README.md) | Links supporting pages. |
+| [Procurement Orbit](../procurement/README.md) | Links contracts to suppliers and orders. |
+| [Invoice Orbit](../invoice/README.md) | Shows the invoices under a contract. |
+| [Knowledge Orbit](../knowledge/README.md) | Links supporting pages. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open ContractOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Contract Orbit. An empty list offers **Fill with examples**, so you can try it first.

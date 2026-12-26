@@ -2,7 +2,7 @@
 description: "See the trend, not just the number"
 ---
 
-# AnalyticsOS
+# Analytics Orbit
 
 Dashboards that show what is changing and where to look.
 
@@ -22,16 +22,16 @@ Dashboards that show what is changing and where to look.
 
 ## With other apps
 
-AnalyticsOS works on its own. Next to these it does a little more.
+Analytics Orbit works on its own. Next to these it does a little more.
 
 | App | What it adds |
 |---|---|
-| [InvoiceOS](../invoice/README.md) | Charts sales and cash coming in. |
-| [WorkflowOS](../workflow/README.md) | Reports on finished and late work. |
-| [InventoryOS](../inventory/README.md) | Shows which items move fastest. |
+| [Invoice Orbit](../invoice/README.md) | Charts sales and cash coming in. |
+| [Workflow Orbit](../workflow/README.md) | Reports on finished and late work. |
+| [Inventory Orbit](../inventory/README.md) | Shows which items move fastest. |
 
 ## Start using it
 
 1. In Orbit, open **Apps** and choose **Add an app**.
 2. Under **People**, choose who uses it and their role.
-3. Open AnalyticsOS. An empty list offers **Fill with examples**, so you can try it first.
+3. Open Analytics Orbit. An empty list offers **Fill with examples**, so you can try it first.

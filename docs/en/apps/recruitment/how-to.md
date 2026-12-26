@@ -2,7 +2,7 @@
 description: "Every feature, step by step."
 ---
 
-# How to use RecruitmentOS
+# How to use Recruitment Orbit
 
 ## Job page <a href="#f1" id="f1"></a>
 
