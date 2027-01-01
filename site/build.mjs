@@ -99,4 +99,4 @@ for (const p of ["orbit.png", "approvals.png"]) copyFileSync(join(here, "../art"
 // Browsers keep scripts and styles for hours. An address that changes with the contents stops a new page from running an old script.
 const mark = (f) => createHash("sha256").update(readFileSync(join(here, f), "utf8").replaceAll("\r", "")).digest("hex").slice(0, 8), stamp = (f, find) => { const at = join(here, f), old = readFileSync(at, "utf8"), now = old.replace(find, (_, before, name) => `${before}${name}?v=${mark(name)}"`); if (now !== old) writeFileSync(at, now); };
 stamp("main.js", /(from "\.\/)(apps\.js)(?:\?v=\w+)?"/g);
-for (const f of readdirSync(here, { recursive: true }).map(String).filter((x) => x.endsWith(".html"))) stamp(f, /((?:href|src)="(?:\.\.\/|\/)?)(style\.css|school\.css|lang\.js|main\.js)(?:\?v=\w+)?"/g);
+for (const f of readdirSync(here, { recursive: true }).map(String).filter((x) => x.endsWith(".html"))) stamp(f, /((?:href|src)="(?:\.\.\/|\/)?)(style\.css|school\.css|lang\.js|main\.js|school-find\.js)(?:\?v=\w+)?"/g);
